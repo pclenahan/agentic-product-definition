@@ -144,7 +144,7 @@ Code PRs also carry `## Assumptions`, `## Docs`, `## Follow-ups` and a **Visible
 
 **Enforced, not a convention.** Rules in CLAUDE.md alone are what slip. Solo, the default is a local Claude Code [hook](../kit/.claude/hooks/ticket_hygiene.py) that blocks incomplete PRs and unchecked closes. For teams, a [GitHub Action](../kit/.github/workflows/merge-gate.yml) checks every PR, whoever opened it.
 
-**Who approves.** Solo, the owner merges every PR, which is where the assumptions get reviewed. A team can tier it: agents approve routine updates; a human approves significant product decisions (new or reversed decisions, changes to goals and non-goals).
+**Who approves.** Solo, the owner merges every PR, which is where the assumptions get reviewed. An owner who doesn't use GitHub can approve each PR in chat instead, and Claude merges it. A team can tier it: agents approve routine updates; a human approves significant product decisions (new or reversed decisions, changes to goals and non-goals).
 
 **Tickets.** PRs say "Part of #N", never "Closes": a ticket usually spans several PRs. A ticket closes after the **closing check** (done-when items verified, PRs merged, product definition current, As built note written, follow-ups ticketed): the agent checks and recommends, the owner says yes, the agent closes. Optionally, "seen working by the owner" is a done-when item of its own. The [ticket-hygiene skill](../kit/.claude/skills/ticket-hygiene/SKILL.md) has the details.
 
