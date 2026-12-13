@@ -53,7 +53,7 @@ One commit (or one PR, if others use the main branch): "Add Agentic Product Defi
 
 ## 5. Kickoff
 
-New product: follow `prompts/kickoff.md` (brief → overview → grill → walking skeleton). Existing product: `prompts/catch-up.md`.
+New product: follow `prompts/kickoff.md` (brief → overview → grill). Existing product: `prompts/catch-up.md`.
 
 ## 6. Updating a project that uses an earlier version
 

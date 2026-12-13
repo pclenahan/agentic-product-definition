@@ -143,7 +143,7 @@ Code PRs also carry `## Assumptions`, `## Docs`, `## Follow-ups` and a **Visible
 
 ## 8. Starting, and adapting
 
-**A new product.** Set up the repo from the kit (by hand, or with the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md)), then follow [`prompts/kickoff.md`](../prompts/kickoff.md): a quick brief of what's known, tagged *decided* or *open* → brainstorm it into the overview → grill → a walking skeleton (the thinnest end-to-end slice) before polishing any part.
+**A new product.** Set up the repo from the kit (by hand, or with the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md)), then follow [`prompts/kickoff.md`](../prompts/kickoff.md): a quick brief of what's known, tagged *decided* or *open* → brainstorm it into the overview → grill. Then the normal flow takes over.
 
 **An existing product.** [`prompts/catch-up.md`](../prompts/catch-up.md) writes the product definition after the fact, tagging each statement *confirmed*, *observed* or *inferred*, and turning doubt into open questions.
 

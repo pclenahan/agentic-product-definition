@@ -24,7 +24,7 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 
 **Before designing a feature,** make sure these are settled, in the product definition or in the conversation with {{OWNER_NAME}}: how deep it goes; what's now, next and later; scale; what happens to existing users and data; how success is measured; sensitive data.
 
-**Choices during a build:** product choice → write it in and list it under the PR's `## Assumptions`; can't choose sensibly, or it contradicts a decision → a question for {{OWNER_NAME}}; technical choice → the As built note or the code.
+**Choices during a build:** product choice → write it in and list it under the PR's `## Assumptions`; can't choose sensibly, or it contradicts a decision → a question for {{OWNER_NAME}}; technical choice → the As built note or the code. Unattended: take the option closest to what {{OWNER_NAME}} said, list it under `## Assumptions`, and keep going.
 
 **Major features** (several areas or releases): the design spec adds phases and a roll-up map (where each lasting part goes); one ticket per phase.
 
@@ -35,7 +35,7 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 ## How a change lands
 
 1. **Through a PR, never a local merge:** the PR template holds the merge gate.
-2. **Tickets:** a one-line goal, a *Done when* list, links to product definition sections and decisions. PRs say "Part of #N", never "Closes". Tickets close by hand after the closing check (`.claude/skills/ticket-hygiene/SKILL.md`){{HOOK_NOTE}}.
+2. **Tickets:** a one-line goal, what was agreed with {{OWNER_NAME}}, a *Done when* list, links to product definition sections and decisions. PRs say "Part of #N", never "Closes". Tickets close by hand after the closing check (`.claude/skills/ticket-hygiene/SKILL.md`){{HOOK_NOTE}}.
 3. **Acceptance:** {{ACCEPTANCE_RULE}}
 4. {{OWNER_NAME}} merges every PR{{MERGE_NOTE}}.
 

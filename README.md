@@ -35,7 +35,7 @@ It works alongside your agentic coding tool and says nothing about how it discus
 | [`docs/with-other-tools.md`](docs/with-other-tools.md) | How it fits with Superpowers, grill-me, gstack, OpenSpec, Kiro and Spec Kit, with setup recipes |
 | [`docs/Agentic-Product-Definition.pdf`](docs/Agentic-Product-Definition.pdf) | The slides, for presenting the idea |
 | [`kit/`](kit) | Copy-ready files, laid out as they'd sit in a project |
-| [`prompts/`](prompts) | Kickoff, feature and catch-up prompts |
+| [`prompts/`](prompts) | Kickoff and catch-up prompts: the one-offs that write a product's first product definition |
 | [`.claude/skills/agentic-product-definition/`](.claude/skills/agentic-product-definition/SKILL.md) | A Claude Code skill that sets up a project from the kit and runs the kickoff |
 
 ### The kit
@@ -58,7 +58,7 @@ It's deliberately small: agents read it before every change and people review it
 
 **Take what's useful.** Every file stands alone: copy the templates, or just the PR template, or just the decision format.
 
-**Or set up a whole project** with Claude Code: in your project, ask Claude to set it up from this repo, for example *"Set up the Agentic Product Definition process from github.com/pclenahan/agentic-product-definition"*. The skill asks a few settings (enforcement, acceptance gate, who approves), copies the kit, and walks you through the kickoff: a short brief → the overview → grilling → a walking skeleton.
+**Or set up a whole project** with Claude Code: in your project, ask Claude to set it up from this repo, for example *"Set up the Agentic Product Definition process from github.com/pclenahan/agentic-product-definition"*. The skill asks a few settings (your toolset, enforcement, acceptance gate, who approves), copies the kit, and walks you through the kickoff: a short brief → the overview → grilling.
 
 **For an existing product,** start with [`prompts/catch-up.md`](prompts/catch-up.md).
 
