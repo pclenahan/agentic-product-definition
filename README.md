@@ -44,7 +44,7 @@ It works alongside your agentic coding tool and says nothing about how it discus
 |---|---|
 | `CLAUDE.md` | Agent rules: where the truth lives, the contract, how a change lands |
 | `docs/product/overview.md` | The product definition's front page |
-| `docs/product/_template.md` | One template for feature pages and shared pages |
+| `docs/product/_subpage-template.md` | One template for the overview's subpages: feature pages and shared pages |
 | `docs/decisions/README.md`, `0000-template.md` | Decision index and record template |
 | `docs/status.md` | The "now" page, rewritten every session |
 | `.claude/skills/ticket-hygiene/SKILL.md` | PR wording and sections, the closing check and the end-of-session sweep |

@@ -66,7 +66,7 @@ The contract and the merge gate apply to every change. How much design and discu
 
 ## 4. Writing the product definition
 
-**Shape.** Start with [`overview.md`](../kit/docs/product/overview.md) alone. Add a page from [`_template.md`](../kit/docs/product/_template.md) only when an area needs more than the overview can hold: feature pages in `features/`, pages several areas rely on (style guide, roles, data handling) in `shared/`. Aim for a page to fit in a screen or two. When one grows past that, split it into flat sibling pages linked from the overview.
+**Shape.** Start with [`overview.md`](../kit/docs/product/overview.md) alone; it's filled in place. Add a **subpage**, copied from [`_subpage-template.md`](../kit/docs/product/_subpage-template.md), only when an area needs more than the overview can hold: feature pages in `features/`, and pages several areas rely on (style guide, roles, data handling) in `shared/`. Aim for a page to fit in a screen or two. When one grows past that, split it into flat sibling pages linked from the overview.
 
 **Every page has:**
 

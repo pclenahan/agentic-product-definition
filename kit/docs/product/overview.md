@@ -44,9 +44,11 @@ The product definition: what {{PRODUCT_NAME}} does and why, as it stands today. 
 
 * ***Need:*** *what it affects now. "Will need to work offline: don't assume a connection when storing or syncing data."*
 
-## Pages
+## Subpages
 
-| Page | Intent |
+*Feature and shared pages, copied from `_subpage-template.md`.*
+
+| Subpage | Intent |
 |---|---|
 | [features/*area*.md](features/area.md) | *One line* |
 | [shared/*topic*.md](shared/topic.md) | *One line* |

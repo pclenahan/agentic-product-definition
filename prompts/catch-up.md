@@ -2,7 +2,7 @@
 
 A one-off, for a product that exists without a product definition. First set the project up from the kit (the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md) does this, or copy [`kit/`](https://github.com/pclenahan/agentic-product-definition/tree/main/kit) by hand), so the templates are in place. Then give this prompt to a coding agent in the project. Afterwards, the normal flow takes over.
 
-> Write the product definition for this product, using the templates already in the project: `docs/product/overview.md`, plus a page from `docs/product/_template.md` for a feature area or shared topic only where the overview can't hold the detail, and draft product decisions from `docs/decisions/0000-template.md`.
+> Write the product definition for this product, using the templates already in the project: `docs/product/overview.md`, plus a subpage from `docs/product/_subpage-template.md` for a feature area or shared topic only where the overview can't hold the detail, and draft product decisions from `docs/decisions/0000-template.md`.
 >
 > Sources, most trusted first:
 > 1. Explicit decisions and notes from the team: docs, tickets, PRs, and design specs or plans from earlier changes.

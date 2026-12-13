@@ -22,7 +22,7 @@ Copies the kit from this repository (`kit/`) into a target project, fills in its
 From `kit/` into the target project's root, keeping paths:
 
 * `CLAUDE.md` (if one exists, merge: add the kit's sections, keep the project's rules, show the owner)
-* `docs/product/overview.md`, `docs/product/_template.md`
+* `docs/product/overview.md`, `docs/product/_subpage-template.md`
 * `docs/decisions/README.md`, `docs/decisions/0000-template.md`
 * `docs/status.md`
 * `.claude/skills/ticket-hygiene/SKILL.md`
