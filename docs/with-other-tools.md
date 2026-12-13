@@ -10,7 +10,7 @@ The process works alongside your agentic coding tool. It never says how a change
 | **grill-me** (Matt Pocock's skills) | Stress-tests a plan by questioning you | Use it on the intent of a feature or bigger. Recommended |
 | **gstack** | A full workflow: office hours, plan reviews, build, review, QA, ship, release docs | Its design docs are our design specs. See the recipe below |
 | **Kiro, Spec Kit** | Specs for each feature (requirements, design, tasks); Kiro also keeps a short product summary | Their specs are our design specs; the product definition sits above them |
-| **OpenSpec** | A living behaviour spec for each area, updated when a change is archived | Keep it for behaviour; add the product-wide layer and the gate |
+| **OpenSpec** | A living behaviour spec for each area, updated as each finished change merges its spec updates into it | Keep it for behaviour; add the product-wide layer and the gate |
 
 Most tools write specs per change, and OpenSpec keeps a living behaviour spec. None holds product-wide intent (goals, non-goals, anti-goals, users, product decisions with the alternatives rejected) or enforces keeping it current. That's the part this adds.
 
