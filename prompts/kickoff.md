@@ -1,6 +1,6 @@
 # Kickoff prompts
 
-For a new product, once the kit is in place. Run in order; replace anything in {{braces}}. They name the step, not the method: your brainstorming and grilling skills decide how the questions are asked.
+For a new product, once the kit is in place (the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md) does this, or copy [`kit/`](https://github.com/pclenahan/agentic-product-definition/tree/main/kit) by hand). Run in order; replace anything in {{braces}}. They name the step, not the method: your brainstorming and grilling skills decide how the questions are asked.
 
 ## 1. Brief
 

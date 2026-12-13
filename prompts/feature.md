@@ -1,6 +1,6 @@
 # Feature prompts
 
-Replace anything in {{braces}}.
+For a project already set up from the kit. Replace anything in {{braces}}.
 
 ## Discuss first
 
