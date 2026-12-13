@@ -1,19 +1,12 @@
-# Kickoff prompts
+# Kickoff prompt: a new product or a major feature
 
-For a new product, once the kit is in place (the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md) does this, or copy [`kit/`](https://github.com/pclenahan/agentic-product-definition/tree/main/kit) by hand). Run in order; replace anything in {{braces}}. They name the step, not the method: your brainstorming and grilling skills decide how the questions are asked.
+For the moments your coding tool's normal process doesn't cover: the product definition has to be written, or extended, before any design. Use it in a project already set up from the kit (the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md) does this, or copy [`kit/`](https://github.com/pclenahan/agentic-product-definition/tree/main/kit) by hand). Replace anything in {{braces}}, and give it any notes you already have.
 
-## 1. Brief
+> Kick off {{a new product / a major feature}}: {{one paragraph}}. Before any design or code, write its product definition.
+>
+> - **New product:** `docs/product/overview.md`, following its template.
+> - **Major feature:** its feature page or pages, from `docs/product/_template.md`, plus anything it changes in the overview (users, goals, non-goals, anti-goals). Mark it **not built yet**, and set out its phases: now, next and later.
+>
+> Record any significant choice in `docs/decisions/`. Use your brainstorming or grilling skill to question me, and don't ask what the product definition or my notes already settle. Product only: who it's for, what it does and why, and how it behaves; nothing about how it's built. Keep it short: delete sections with nothing specific to say. Stop when we've agreed it: no design spec, plan or code yet.
 
-Often easiest in a chat. Keep the result as `docs/brief.md` (history only, once the overview exists).
-
-> I'm starting a new product: {{one paragraph}}. Interview me (with your brainstorming or grilling skill, if you have one) and write a short brief: vision (and any deadline), users, what it should and shouldn't do, constraints and risks. Tag each item **[decided]** if I've settled it, or **[open]**. Nothing generic: leave out anything I haven't said something specific about.
-
-## 2. Brief → overview
-
-> Read the brief and docs/product/overview.md. Brainstorm the brief into the overview, following its template. Treat [decided] items as settled; work through the [open] ones with me. Product decisions only, nothing about how it's built. Keep it short: delete sections with nothing specific to say. Record significant decisions in docs/decisions/, from 0001.
-
-## 3. Grill
-
-> Grill me on docs/product/overview.md until the intent, goals, non-goals and anti-goals are sharp enough that an agent couldn't misread them. Update the overview and decisions as we go.
-
-Then the normal flow takes over: choose the first change and build it with your coding tool.
+Then the normal flow takes over. For a major feature, each phase is built as its own change, and its design spec only adds detail.

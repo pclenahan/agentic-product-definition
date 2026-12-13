@@ -53,7 +53,7 @@ One commit (or one PR, if others use the main branch): "Add Agentic Product Defi
 
 ## 5. Kickoff
 
-New product: follow `prompts/kickoff.md` (brief → overview → grill). Existing product: `prompts/catch-up.md`.
+New product: run `prompts/kickoff.md`, which writes the overview and any decisions before any design. Existing product: `prompts/catch-up.md`. Later, a major feature also starts with `prompts/kickoff.md`.
 
 ## 6. Updating a project that uses an earlier version
 

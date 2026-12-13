@@ -56,11 +56,11 @@ The contract and the merge gate apply to every change. How much design and discu
 |---|---|---|
 | **Small change** (a fix, a tweak) | A ticket, or none | Usually "no change needed", or a line edited |
 | **Feature** (a new capability in one area) | A ticket | The area's page updated |
-| **Major feature** (several areas, or several releases) | An epic or parent ticket; one ticket per phase | Updated as each phase merges, following the roll-up map |
+| **Major feature** (several areas, or several releases) | An epic or parent ticket; one ticket per phase | Kicked off first: intent and phases written in, marked not built yet; detail added as each phase merges |
 
 **Before designing a feature,** a few product questions are easy for a design conversation to skip. Make sure they're settled, in the product definition or in the conversation (with your coding tool): how deep it goes, what's now, next and later, scale, what happens to existing users and data, how success is measured, and sensitive data. For anything feature-sized or bigger, stress-test the intent (with a grilling skill, say) before design.
 
-**A major feature's design spec** (written by your tool) also carries the requirements (in the product definition's shape, so they move straight across), the **phases** (now, next, later) and a **roll-up map**: where each lasting part goes (overview, feature page or shared page). As each phase merges, its part moves into the product definition, and the design spec becomes a frozen snapshot like any other.
+**A new product or a major feature starts with a kickoff** ([`prompts/kickoff.md`](../prompts/kickoff.md)), because your coding tool's normal process would go straight to a design. Before any design, the kickoff writes the product definition: for a major feature, its intent, goals, non-goals and **phases** (now, next, later), marked not built yet. Each phase is then built through the normal flow, and its design spec only adds detail.
 
 **Phases, not priorities.** With agents, building is cheap; the question is what you know enough to specify. Specify *now* fully; give *next* its intent and rough shape; give *later* one line or a ticket link. Detail for later phases is wasted (the first phase may change it) and invites the agent to build ahead. Cheap still isn't free: every feature is something users must understand and something to keep true.
 
@@ -112,7 +112,12 @@ Decisions discussed in a design (a comparison table, say) become records at merg
 >
 > 1. **Read first:** start from the product definition and the relevant decisions, and don't ask what they already answer. The design spec or plan (or a small change's PR) opens with a **Read first:** line.
 > 2. **Respect the intent:** flag any conflict with goals, non-goals, anti-goals or decisions rather than quietly resolving it.
-> 3. **Update the product definition** in the same PR with whatever the change is that the next agent will need, ready for the merge gate.
+> 3. **Update the product definition** in the same PR, ready for the merge gate. Go through the design spec (for a small change without one, the change itself) and move across each item that passes three checks:
+>    * **True now:** it's true of the product now it's built, not a plan, an option considered or a step.
+>    * **Noticeable:** a user, a tester or the owner would notice if it changed.
+>    * **New:** the product definition doesn't already say it. If it partly does, update that line rather than add one.
+>
+>    A choice between product alternatives also gets a decision record. The approach, architecture, tasks and UI detail stay in the spec.
 
 Where a design spec and the product definition disagree, the product definition wins. Each design spec opens with a snapshot line ("Design only, not built yet", or "Snapshot as built in PR #N; current truth is the product definition") and gets an **As built** note at close.
 
@@ -143,7 +148,7 @@ Code PRs also carry `## Assumptions`, `## Docs`, `## Follow-ups` and a **Visible
 
 ## 8. Starting, and adapting
 
-**A new product.** Set up the repo from the kit (by hand, or with the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md)), then follow [`prompts/kickoff.md`](../prompts/kickoff.md): a quick brief of what's known, tagged *decided* or *open* → brainstorm it into the overview → grill. Then the normal flow takes over.
+**A new product.** Set up the repo from the kit (by hand, or with the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md)), then run the [kickoff](../prompts/kickoff.md): your brainstorming or grilling skill questions you, and the result is the overview and any decisions, before any design or code. Then the normal flow takes over.
 
 **An existing product.** [`prompts/catch-up.md`](../prompts/catch-up.md) writes the product definition after the fact, tagging each statement *confirmed*, *observed* or *inferred*, and turning doubt into open questions.
 

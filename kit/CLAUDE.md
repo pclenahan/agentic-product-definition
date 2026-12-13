@@ -18,7 +18,7 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 
 1. **Read first:** the product definition and the decisions it cites, before designing. Don't ask what they already answer. Open the design spec or plan (or a small change's PR) with a **Read first:** line.
 2. **Respect the intent:** flag conflicts with goals, non-goals, anti-goals or decisions. Never work around a decision: recommend following or superseding it.
-3. **Update the product definition** in the same PR with whatever the change is that the next agent will need. The rest stays in the design spec.
+3. **Update the product definition** in the same PR. Go through the design spec (or, for a small change, the change itself) and move across each item that is true of the product now it's built, that a user, a tester or {{OWNER_NAME}} would notice, and that the product definition doesn't already say (update the existing line rather than add one). A choice between product alternatives also gets a decision record. The approach, architecture, tasks and UI detail stay in the spec.
 
 **Litmus test:** would a user, a tester or {{OWNER_NAME}} notice if it changed? Then it's a product decision: it goes in the product definition. If only an engineer would, it stays in the design spec or the code. UI: intent and flows only. **Don't change what people see without saying so in the PR.**
 
@@ -26,7 +26,7 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 
 **Choices during a build:** product choice → write it in and list it under the PR's `## Assumptions`; can't choose sensibly, or it contradicts a decision → a question for {{OWNER_NAME}}; technical choice → the As built note or the code. Unattended: take the option closest to what {{OWNER_NAME}} said, list it under `## Assumptions`, and keep going.
 
-**Major features** (several areas or releases): the design spec adds phases and a roll-up map (where each lasting part goes); one ticket per phase.
+**Major features** (several areas or releases): before any design, write the intent and phases (now, next, later) into the product definition, marked not built yet; then one ticket per phase.
 
 **One home for each thing:** the glossary is in the overview, decisions in `docs/decisions/`, the style guide in `docs/product/shared/` (or one file it links to). If a skill wants its own glossary, decision log or style file, write to these instead.
 

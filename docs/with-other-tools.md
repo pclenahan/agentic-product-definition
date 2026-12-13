@@ -14,6 +14,16 @@ The process works alongside your agentic coding tool. It never says how a change
 
 Most tools write specs per change, and OpenSpec keeps a living behaviour spec. None holds product-wide intent (goals, non-goals, anti-goals, users, product decisions with the alternatives rejected) or enforces keeping it current. That's the part this adds.
 
+## Moving content into the product definition
+
+Whatever the tool, before merging, the agent goes through the change's spec and moves into the product definition each item that passes the three checks in [the guide's contract](guide.md#6-the-contract-and-choices-during-a-build) (true now it's built, noticeable, not already said). Where to look:
+
+* **Superpowers:** the design doc's intent, goals, non-goals and resolved "left to the builder" items.
+* **Kiro and Spec Kit:** the requirements or spec file's user stories, acceptance criteria and success criteria.
+* **gstack:** its design doc.
+
+Each item moves only if it passes the checks. Design, plan and task files rarely hold anything that does. OpenSpec needs no step of its own: its specs are already living.
+
 ## Recipe: Superpowers plus grill-me
 
 This process was developed and tested alongside these two tools on a real project, so this is the combination the setup skill recommends. Which skills to use is a personal choice, so install them for yourself, not into the project, unless your team agrees otherwise.

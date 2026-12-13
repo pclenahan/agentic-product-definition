@@ -21,7 +21,7 @@ Part of #
 
 ## Docs
 
-<!-- Code PRs: what changed in the product definition, decisions, design specs and status. Or "None needed because …". -->
+<!-- Code PRs: what moved from the design spec into the product definition, plus any other changes to it, decisions, design specs and status. Or "None needed because …". -->
 
 ## Follow-ups
 
