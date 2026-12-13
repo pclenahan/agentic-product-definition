@@ -71,14 +71,16 @@ The contract and the merge gate apply to every change. How much design and discu
 **Every page has:**
 
 1. **Intent:** what it's for and who it serves, a short *How it's used* scenario, **non-goals** (so agents don't helpfully add them) and **anti-goals** (outcomes that count as failure even if it technically works; agents use these most).
-2. **Rules:** what users can do and what happens, one numbered rule per line, each with a short **why** (the motivation, not the technical reason) when it isn't obvious. Agents make judgement calls with the why.
-3. Optional, only when they decide something: **examples** with known right answers (best where rules have right answers; they become tests), **known future needs**, **decisions**, **open questions** with an owner, and **checked** (dated acceptance or measured results, as pointers).
+2. **Behaviour:** what users can do and what happens, one numbered point per line, each with a short **why** (the motivation, not the technical reason) when it isn't obvious. Agents make judgement calls with the why.
+3. Optional, only when they decide something: **examples** with known right answers (best where behaviour has right answers; they become tests), **known future needs**, **decisions**, **open questions** with an owner, and **checked** (dated acceptance or measured results, as pointers).
 
-**Fixed, open or suggested.** Rules are fixed unless marked. **Open:** the builder chooses, within the limits stated. **Suggested:** a starting point, not a requirement. This replaces "ideally", "TBD" and "engineering to determine", which a human team resolved in meetings and an agent can only guess at.
+**Fixed, open or suggested.** Behaviour is fixed unless marked. **Open:** the builder chooses, within the limits stated. **Suggested:** a starting point, not a requirement. This replaces "ideally", "TBD" and "engineering to determine", which a human team resolved in meetings and an agent can only guess at.
 
 *Larder, Shopping mode:*
 
 > **Intent:** help whoever is in the shop get everything on the list, fast, even with no signal. Non-goal: price comparison. Anti-goal: an item silently disappearing.
+>
+> **Behaviour:**
 >
 > 1. Ticking an item works offline and syncs when the signal returns, without duplicates. *Why: shops often have no signal.*
 > 2. Ticked items stay visible until the trip ends (0007).

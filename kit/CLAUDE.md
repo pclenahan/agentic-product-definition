@@ -30,7 +30,7 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 
 **One home for each thing:** the glossary is in the overview, decisions in `docs/decisions/`, the style guide in `docs/product/shared/` (or one file it links to). If a skill wants its own glossary, decision log or style file, write to these instead.
 
-**Writing:** keep pages short; omit what has nothing specific to say; rules are fixed unless marked **Open** or **Suggested**; use the glossary's words.
+**Writing:** keep pages short; omit what has nothing specific to say; behaviour is fixed unless marked **Open** (the builder chooses, within stated limits) or **Suggested** (a starting point); use the glossary's words.
 
 ## How a change lands
 

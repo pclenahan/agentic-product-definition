@@ -12,11 +12,11 @@ Part of the [product definition](../overview.md). **Built** / **Partly built** (
 
 **Non-goals:** *…* **Anti-goals:** *…*
 
-## Rules
+## Behaviour
 
-*One rule per line: what users can do and what happens. Add a short why (the user or business motivation, not the technical reason) when it isn't obvious. Fixed unless marked **Open** (the builder chooses within the limits given) or **Suggested** (a starting point). Cite decisions by number.*
+*What users can do and what happens, one point per line, with a short why where it isn't obvious.*
 
-1. *Rule.* *Why: …*
+1. *…*
 
 ## Examples
 
