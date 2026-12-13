@@ -9,7 +9,7 @@
 ## Where the truth lives
 
 1. **`docs/product/`, the product definition:** what's true now. Start at `overview.md`. If it isn't there, it isn't decided. It beats any design spec.
-2. **`docs/decisions/`, product decisions:** the why. Never rewritten; a change is a new record that supersedes. At merge, update statuses (Accepted, Superseded by).
+2. **`docs/decisions/`, product decisions:** significant product decisions and why they were made. Never rewritten; a change is a new record that supersedes. At merge, update statuses (Accepted, Superseded by).
 3. **`docs/{{WORKFLOW_FOLDER}}/`, design specs and plans:** snapshots of one change, frozen once built apart from an *As built* note.
 
 Use whatever skills you like to discuss, design, plan and build a change. This file only says where to read, what to flag, where to write, and how a change lands.

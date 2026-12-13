@@ -35,7 +35,7 @@ Superpowers plus grill-me works well; [Using it with other tools](with-other-too
 | Type | Files | Job | Lifespan |
 |---|---|---|---|
 | **Product definition** | `docs/product/`: an overview, plus feature and shared pages as needed | What's true now: who it's for, what it does and why, and how it behaves | Living: updated in the same PR as any code change that affects it |
-| **Product decisions** | `docs/decisions/`: one file per decision | The why behind significant choices, and what was rejected | Permanent: only the status changes |
+| **Product decisions** | `docs/decisions/`: one file per decision | Significant product decisions and why they were made, including what was rejected | Permanent: only the status changes |
 | **Design specs and plans** | Your coding tool's own folder: one set per change, made as your tool makes them today | How a change was built, including its UI detail | Frozen once built, apart from an *As built* note |
 
 Design specs and plans are whatever your coding tool already produces. This process doesn't change how it makes them; it only adds a few lines: what was read first and whether it's built yet at the top, and an *As built* note at close.
