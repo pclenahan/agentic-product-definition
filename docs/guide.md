@@ -21,7 +21,7 @@ Agents build fast, but the product's intent usually lives in a few heads and in 
 
 **It works alongside your coding tool, not instead of it.** Tools like Superpowers, gstack or Spec Kit handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. Most write specs per change, and some keep a living behaviour spec, but none hold product-wide intent or enforce keeping it current. This process adds only the memory between changes:
 
-1. **Before a change,** the tool reads the product definition and decisions. Every answer already there is a question the coding tool doesn't ask again: who it's for, the goals, non-goals and anti-goals, the constraints, the words, what was decided and rejected. Over time, discussions get shorter and focus on what's new.
+1. **Before a change,** the coding tool reads the product definition and decisions. Every answer already there is a question the coding tool doesn't ask again: who it's for, the goals, non-goals and anti-goals, the constraints, the words, what was decided and rejected. Over time, discussions get shorter and focus on what's new.
 2. **After a change,** whatever the coding tool settled and built that the next agent will need goes back into the product definition, and new decisions into decision records. Everything else stays in the tool's design spec, frozen.
 
 Read, flag conflicts, write back, and pass the merge gate: that's the whole interface, so any tool can be swapped in.
@@ -34,9 +34,11 @@ Superpowers plus grill-me works well; [Using it with other tools](with-other-too
 
 | Type | Files | Job | Lifespan |
 |---|---|---|---|
-| **Product definition** | `docs/product/`: an overview, plus feature and shared pages as needed | What's true now: who it's for, what they need, what it does | Living: updated in the same PR as any code change that affects it |
-| **Product decisions** | `docs/decisions/`: one file per decision | Why, and what was rejected | Permanent: only the status changes |
-| **Design specs and plans** | Your coding tool's folder: one set per change | How a change was built, including its UI detail | Frozen once built, apart from an *As built* note |
+| **Product definition** | `docs/product/`: an overview, plus feature and shared pages as needed | What's true now: who it's for, what it does and why, and how it behaves | Living: updated in the same PR as any code change that affects it |
+| **Product decisions** | `docs/decisions/`: one file per decision | The why behind significant choices, and what was rejected | Permanent: only the status changes |
+| **Design specs and plans** | Your coding tool's own folder: one set per change, made as your tool makes them today | How a change was built, including its UI detail | Frozen once built, apart from an *As built* note |
+
+Design specs and plans are whatever your coding tool already produces. This process doesn't change how it makes them; it only adds a few lines: what was read first and whether it's built yet at the top, and an *As built* note at close.
 
 Plus one single file, **`docs/status.md`**: one screen on what's running, in flight, next and the gotchas. Read first every session; rewritten at the end of each.
 
@@ -56,11 +58,11 @@ The contract and the merge gate apply to every change. How much design and discu
 | **Feature** (a new capability in one area) | A ticket | The area's page updated |
 | **Major feature** (several areas, or several releases) | An epic or parent ticket; one ticket per phase | Updated as each phase merges, following the roll-up map |
 
-**Before designing a feature,** a few product questions are easy for a design conversation to skip. Make sure they're settled, in the product definition or in the conversation: how deep it goes, what's now, next and later, scale, what happens to existing users and data, how success is measured, and sensitive data. For anything feature-sized or bigger, stress-test the intent (with a grilling skill, say) before design.
+**Before designing a feature,** a few product questions are easy for a design conversation to skip. Make sure they're settled, in the product definition or in the conversation (with your coding tool): how deep it goes, what's now, next and later, scale, what happens to existing users and data, how success is measured, and sensitive data. For anything feature-sized or bigger, stress-test the intent (with a grilling skill, say) before design.
 
 **A major feature's design spec** (written by your tool) also carries the requirements (in the product definition's shape, so they move straight across), the **phases** (now, next, later) and a **roll-up map**: where each lasting part goes (overview, feature page or shared page). As each phase merges, its part moves into the product definition, and the design spec becomes a frozen snapshot like any other.
 
-**Phases, not priorities.** With agents, building is cheap; the question is what you know enough to specify. Specify *now* fully; give *next* its intent and rough shape; give *later* one line or a ticket link. Detail for later phases is wasted (the first phase changes it) and invites the agent to build ahead. Cheap still isn't free: every feature is something users must understand and something to keep true.
+**Phases, not priorities.** With agents, building is cheap; the question is what you know enough to specify. Specify *now* fully; give *next* its intent and rough shape; give *later* one line or a ticket link. Detail for later phases is wasted (the first phase may change it) and invites the agent to build ahead. Cheap still isn't free: every feature is something users must understand and something to keep true.
 
 ## 4. Writing the product definition
 
@@ -110,7 +112,7 @@ Decisions discussed in a design (a comparison table, say) become records at merg
 >
 > 1. **Read first:** start from the product definition and the relevant decisions, and don't ask what they already answer. The design spec or plan (or a small change's PR) opens with a **Read first:** line.
 > 2. **Respect the intent:** flag any conflict with goals, non-goals, anti-goals or decisions rather than quietly resolving it.
-> 3. **Update the product definition** in the same PR with whatever the change settled that the next agent will need, ready for the merge gate.
+> 3. **Update the product definition** in the same PR with whatever the change is that the next agent will need, ready for the merge gate.
 
 Where a design spec and the product definition disagree, the product definition wins. Each design spec opens with a snapshot line ("Design only, not built yet", or "Snapshot as built in PR #N; current truth is the product definition") and gets an **As built** note at close.
 
