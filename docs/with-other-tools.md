@@ -42,6 +42,6 @@ This process was developed and tested alongside these two tools on a real projec
 
 *Untested suggestions.*
 
-* **OpenSpec:** keep `openspec/specs/` for behaviour, in place of feature pages. Add `docs/product/overview.md` and `docs/decisions/`. The merge gate also checks the change was archived.
+* **OpenSpec:** keep `openspec/specs/` for behaviour, in place of feature pages. Add `docs/product/overview.md` and `docs/decisions/`. The merge gate also checks that the change's spec updates were merged into `openspec/specs/`. OpenSpec calls this step "archiving", but it's the step that updates the living spec; only the change's working folder is set aside.
 * **Kiro:** make `.kiro/steering/product.md` a short pointer to `docs/product/overview.md`, so there's one source that every session loads.
 * **Spec Kit:** keep feature specs as they are; the overview and decisions sit above them.
