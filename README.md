@@ -32,7 +32,7 @@ It doesn't replace your agentic coding tool (Superpowers, gstack, Spec Kit, Kiro
 | Path | What it is |
 |---|---|
 | [`docs/guide.md`](docs/guide.md) | The full guide: what goes in the product definition, how decisions work, the contract, the merge gate, starting a new product |
-| [`docs/deck.pdf`](docs/deck.pdf) | The slides, for presenting the idea |
+| [`docs/Agentic-Product-Definition.pdf`](docs/Agentic-Product-Definition.pdf) | The slides, for presenting the idea |
 | [`kit/`](kit) | Copy-ready files, laid out as they'd sit in a project |
 | [`prompts/`](prompts) | Kickoff, feature and catch-up prompts |
 | [`.claude/skills/agentic-product-definition/`](.claude/skills/agentic-product-definition/SKILL.md) | A Claude Code skill that sets up a project from the kit and runs the kickoff |
