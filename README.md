@@ -31,7 +31,7 @@ It works alongside your agentic coding tool and skills (Superpowers, a grilling 
 
 | Path | What it is |
 |---|---|
-| [`docs/guide.md`](docs/guide.md) | The guide: the three documents, sizing the process to the change, writing the product definition, decisions, the contract and the merge gate |
+| [`docs/guide.md`](docs/guide.md) | The guide: the three types of document, sizing the process to the change, writing the product definition, decisions, the contract and the merge gate |
 | [`docs/Agentic-Product-Definition.pdf`](docs/Agentic-Product-Definition.pdf) | The slides, for presenting the idea |
 | [`kit/`](kit) | Copy-ready files, laid out as they'd sit in a project |
 | [`prompts/`](prompts) | Kickoff, feature and catch-up prompts |

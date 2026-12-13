@@ -3,7 +3,7 @@
 The [README](../README.md) gives the short version. [`kit/`](../kit) holds files you can copy into a project as they are. Examples use **Larder**, a made-up app for sharing a grocery list within a household.
 
 1. [The idea](#1-the-idea)
-2. [Three documents](#2-three-documents)
+2. [Three types of document](#2-three-types-of-document)
 3. [Fit the process to the size of the change](#3-fit-the-process-to-the-size-of-the-change)
 4. [Writing the product definition](#4-writing-the-product-definition)
 5. [Product decisions](#5-product-decisions)
@@ -26,15 +26,15 @@ Read, flag conflicts, write back, and pass the merge gate: that's the whole inte
 
 **Keep it small.** Agents read the product definition before every change, and people review it in every PR. Every line costs reading time, upkeep and attention, so the test for any line is: *would an agent or a reviewer do something different without it?*
 
-## 2. Three documents
+## 2. Three types of document
 
-| Document | Job | Lifespan |
-|---|---|---|
-| **Product definition** (`docs/product/`) | What's true now: who it's for, what they need, what it does | Living: updated in the same PR as any change to it |
-| **Product decisions** (`docs/decisions/`) | Why, and what was rejected | Permanent: only the status changes |
-| **Design specs and plans** (your coding tool's folder) | How a change was built, including its UI detail | Frozen once built, apart from an *As built* note |
+| Type | Files | Job | Lifespan |
+|---|---|---|---|
+| **Product definition** | `docs/product/`: an overview, plus feature and shared pages as needed | What's true now: who it's for, what they need, what it does | Living: updated in the same PR as any change to it |
+| **Product decisions** | `docs/decisions/`: one file per decision | Why, and what was rejected | Permanent: only the status changes |
+| **Design specs and plans** | Your coding tool's folder: one set per change | How a change was built, including its UI detail | Frozen once built, apart from an *As built* note |
 
-Plus **`docs/status.md`**: one screen on what's running, in flight, next and the gotchas. Read first every session; rewritten at the end of each.
+Plus one single file, **`docs/status.md`**: one screen on what's running, in flight, next and the gotchas. Read first every session; rewritten at the end of each.
 
 **The litmus test:** if changing something would be a product decision someone should approve, it belongs in the product definition. If it's an implementation choice, it stays in the code.
 
