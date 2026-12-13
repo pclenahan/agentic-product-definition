@@ -26,6 +26,8 @@ Agents build fast, but the product's intent usually lives in a few heads and in 
 
 Read, flag conflicts, write back, and pass the merge gate: that's the whole interface, so any tool can be swapped in.
 
+**What works well in practice:** [Superpowers](https://github.com/obra/superpowers) for designing, planning and building each change, plus [grill-me](https://github.com/mattpocock/skills) from Matt Pocock's skills for stress-testing the intent of a feature or bigger. Use your own equivalents if you prefer; nothing in the kit depends on them.
+
 **Keep it small.** Agents read the product definition before every change, and people review it in every PR. Every line costs reading time, upkeep and attention, so the test for any line is: *would an agent or a reviewer do something different without it?*
 
 ## 2. Three types of document
