@@ -19,7 +19,7 @@ Historically, product knowledge lived in a product manager's head. Writing it al
 
 One agreed, current **product definition**, shared by every agent and every person:
 
-* **Product definition** (`docs/product/`): requirements and a high-level functional spec: who the product is for, what they need, what it does today, and its goals, non-goals and anti-goals. Not code, not engineering design.
+* **Product definition** (`docs/product/`): who the product is for, what it does and why, and how it behaves today, with its goals, non-goals and anti-goals. Not code, not engineering design.
 * **Product decisions** (`docs/decisions/`): significant product decisions and why they were made, one small file each, with the alternatives rejected.
 * **Design specs and plans:** whatever your agentic coding tool produces for each change. Snapshots, frozen once built.
 * **A contract for your coding tool:** read the product definition first, respect its intent (flag conflicts rather than resolving them quietly), and update it as part of every change.

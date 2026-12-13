@@ -44,7 +44,7 @@ Plus one single file, **`docs/status.md`**: one screen on what's running, in fli
 
 **What, why and behaviour, not implementation.** The product definition says what the product does, the why (its motivation: a user need, a business reason or a real-world constraint, never "because that's how the code works"), and how it behaves: flows, rules, states, and what users and connected systems see. How it's built (architecture, code structure, data models, libraries) belongs in the coding tool's design spec, which is outside the scope of this process.
 
-**The litmus test:** would a user, a tester or the product owner notice if this changed? If yes, it's a product decision someone should approve, and it belongs in the product definition. If only an engineer would notice, it's an implementation choice: leave it to the design spec and the code. Behaviour outlasts implementation, and an agent builds exactly what's written, including any implementation detail slipped in by accident. When a technical limit forces a product choice, the choice goes in the product definition, and a decision record keeps the limit and the alternative it ruled out, since that alternative will come up again once the limit goes away. To pass on a hint without constraining, mark it *suggested* (section 4).
+**The litmus test:** would a user, a tester, the product owner or a system that depends on it (a file format, an API) notice if this changed? If yes, it's a product decision someone should approve, and it belongs in the product definition. If only an engineer would notice, it's an implementation choice: leave it to the design spec and the code. Behaviour outlasts implementation, and an agent builds exactly what's written, including any implementation detail slipped in by accident. When a technical limit forces a product choice, the choice goes in the product definition, and a decision record keeps the limit and the alternative it ruled out, since that alternative will come up again once the limit goes away. To pass on a hint without constraining, mark it *suggested* (section 4).
 
 **The UI.** The product definition holds the UI intent and high-level flows ("shopping mode is calm and glanceable"; "add at home → appears on the shopper's phone → ticked in the shop"), never screens or controls. A style guide, as a shared page, holds the system (palette, type, tone). Each design spec holds its feature's detail; the code holds exact values. **Don't change what people see without saying so in the PR.**
 
@@ -72,7 +72,7 @@ The contract and the merge gate apply to every change. How much design and discu
 
 1. **Intent:** what it's for and who it serves, a short *How it's used* scenario, **non-goals** (so agents don't helpfully add them) and **anti-goals** (outcomes that count as failure even if it technically works; agents use these most).
 2. **Behaviour:** what users can do and what happens, one numbered point per line, each with a short **why** (the motivation, not the technical reason) when it isn't obvious. Agents make judgement calls with the why.
-3. Optional, only when they decide something: **examples** with known right answers (best where behaviour has right answers; they become tests), **known future needs**, **decisions**, **open questions** with an owner, and **checked** (dated acceptance or measured results, as pointers).
+3. Optional, only when they decide something: **examples** with known right answers (best where behaviour has right answers; they become tests), **known future needs**, **open questions** with an owner, and **checked** (dated acceptance or measured results, as pointers).
 
 **Fixed, open or suggested.** Behaviour is fixed unless marked. **Open:** the builder chooses, within the limits stated. **Suggested:** a starting point, not a requirement. This replaces "ideally", "TBD" and "engineering to determine", which a human team resolved in meetings and an agent can only guess at.
 
@@ -101,7 +101,7 @@ The contract and the merge gate apply to every change. How much design and discu
 One file per decision, `docs/decisions/NNNN-<slug>.md`, from [`0000-template.md`](../kit/docs/decisions/0000-template.md), listed in the [index](../kit/docs/decisions/README.md). The title is the decision as a sentence: *"0007. Ticked items stay visible until the shopping trip ends."*
 
 1. **Never rewritten.** A change is a new record that supersedes the old one, in whole or item by item ("Partly supersedes 0004, item 2"). Numbers are never reused.
-2. **Status-only edits are the agent's job at merge:** *Proposed → Accepted*, and *Superseded by NNNN* on the old record.
+2. **Accepted by the merge.** The agent writes a new record as *Accepted* in the PR that makes the decision, and marks any record it replaces *Superseded by NNNN* in the same PR. The owner's merge is the approval, so the PR review is where a decision gets checked.
 3. **Alternatives considered is required,** with why each was rejected. It stops agents suggesting the rejected option again. It can link to the approaches section of the design spec rather than repeat it.
 4. **Only two cases are worth a record:** the decision **changes or reverses something already established** (in the product definition or an earlier decision), or it **rejects a plausible alternative that's likely to be proposed again** and no non-goal already rules out. Everything else goes in the product definition with a short why. For a new product or feature, that's most choices: otherwise you'd have hundreds of records.
 5. **Parallel sessions** get their decision numbers allocated up front.
@@ -116,7 +116,7 @@ Decisions discussed in a design (a comparison table, say) become records at merg
 > 2. **Respect the intent:** flag any conflict with goals, non-goals, anti-goals or decisions rather than quietly resolving it.
 > 3. **Update the product definition** in the same PR, ready for the merge gate. Go through the design spec (for a small change without one, the change itself) and move across each item that passes three checks:
 >    * **True now:** it's true of the product now it's built, not a plan, an option considered or a step.
->    * **Noticeable:** a user, a tester or the owner would notice if it changed.
+>    * **Noticeable:** a user, a tester, the owner or a dependent system would notice if it changed.
 >    * **New:** the product definition doesn't already say it. If it partly does, update that line rather than add one.
 >
 >    A choice that changes something established, or rejects an alternative likely to come up again, also gets a decision record (section 5). The approach, architecture, tasks and UI detail stay in the spec.
@@ -157,6 +157,7 @@ Code PRs also carry `## Assumptions`, `## Docs`, `## Follow-ups` and a **Visible
 **Adapting:**
 
 * **Teams:** name an owner for each page; use the GitHub Action and tiered approval.
+* **Not on GitHub Issues** (Jira, say): the ticket rules still apply, but the hook and the Action check GitHub only. Adapt them, or rely on the PR review.
 * **Existing tools** (OpenSpec, Kiro, Spec Kit): see [Using it with other tools](with-other-tools.md).
 * **Several repos:** the overview and cross-cutting decisions in one place; feature pages beside their code.
 * **Cold read,** once per milestone: a fresh agent reads only the product definition, decisions and status, and lists contradictions and stale lines.

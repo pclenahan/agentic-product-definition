@@ -9,7 +9,7 @@
 ## Where the truth lives
 
 1. **`docs/product/`, the product definition:** what's true now. Start at `overview.md`. If it isn't there, it isn't decided. It beats any design spec.
-2. **`docs/decisions/`, product decisions:** significant product decisions and why they were made. Never rewritten; a change is a new record that supersedes. At merge, update statuses (Accepted, Superseded by).
+2. **`docs/decisions/`, product decisions:** significant product decisions and why they were made. Never rewritten; a change is a new record that supersedes. Write a new record as Accepted, and mark any record it replaces Superseded by, in the same PR: {{OWNER_NAME}}'s merge is the approval.
 3. **`{{DESIGN_SPECS_FOLDER}}`, design specs and plans:** written by your coding tool (Superpowers, say), in its own format. Snapshots of one change, frozen once built apart from an *As built* note.
 
 Use whatever skills you like to discuss, design, plan and build a change. This file only says where to read, what to flag, where to write, and how a change lands.
@@ -18,9 +18,9 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 
 1. **Read first:** the overview, the subpages this change touches and the decisions they cite, before designing. Don't ask what they already answer. Open the design spec or plan (or a small change's PR) with a **Read first:** line.
 2. **Respect the intent:** flag conflicts with goals, non-goals, anti-goals or decisions. Never work around a decision: recommend following or superseding it.
-3. **Update the product definition** in the same PR. Go through the design spec (or, for a small change, the change itself) and move across each item that is true of the product now it's built, that a user, a tester or {{OWNER_NAME}} would notice, and that the product definition doesn't already say (update the existing line rather than add one). A decision record only if it changes or reverses something established, or rejects an alternative likely to come up again; otherwise the why goes in the product definition. The approach, architecture, tasks and UI detail stay in the spec.
+3. **Update the product definition** in the same PR. Go through the design spec (or, for a small change, the change itself) and move across each item that is true of the product now it's built, that a user, a tester, {{OWNER_NAME}} or a dependent system would notice, and that the product definition doesn't already say (update the existing line rather than add one). A decision record only if it changes or reverses something established, or rejects an alternative likely to come up again; otherwise the why goes in the product definition. The approach, architecture, tasks and UI detail stay in the spec.
 
-**Litmus test:** would a user, a tester or {{OWNER_NAME}} notice if it changed? Then it's a product decision: it goes in the product definition. If only an engineer would, it stays in the design spec or the code. UI: intent and flows only. **Don't change what people see without saying so in the PR.**
+**Litmus test:** would a user, a tester, {{OWNER_NAME}} or a system that depends on it (a file format, an API) notice if it changed? Then it's a product decision: it goes in the product definition. If only an engineer would, it stays in the design spec or the code. UI: intent and flows only. **Don't change what people see without saying so in the PR.**
 
 **Before designing a feature,** make sure these are settled, in the product definition or in the conversation with {{OWNER_NAME}}: how deep it goes; what's in scope now, and any known future need that should shape it; scale; what happens to existing users and data; how success is measured; sensitive data.
 

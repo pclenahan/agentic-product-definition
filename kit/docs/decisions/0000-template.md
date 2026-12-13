@@ -1,8 +1,8 @@
 # NNNN. {{The decision, stated as a sentence}}
 
-<!-- Never rewritten: a change is a new record that supersedes this one, in whole or by item. Only the status changes, at merge. Record a decision only when it changes or reverses something already established, or rejects a plausible alternative likely to be proposed again (and no non-goal already rules it out). Otherwise the outcome and its why go in the product definition. Parallel sessions get their numbers allocated up front. -->
+<!-- Never rewritten: a change is a new record that supersedes this one, in whole or by item. Write it as Accepted in the PR that makes the decision: the owner's merge is the approval. After that, only a later record changes its status, to Superseded. Record a decision only when it changes or reverses something already established, or rejects a plausible alternative likely to be proposed again (and no non-goal already rules it out). Otherwise the outcome and its why go in the product definition. Parallel sessions get their numbers allocated up front. -->
 
-* **Status:** Proposed | Accepted | Superseded by [NNNN](NNNN-slug.md) | Partly superseded by NNNN (items …)
+* **Status:** Accepted | Superseded by [NNNN](NNNN-slug.md) | Partly superseded by NNNN (items …)
 * **Date:** YYYY-MM-DD · **Decided by:** {{name}} · **Ticket:** #N · **Tags:** {{areas}}
 * **Supersedes:** {{none, NNNN, or "NNNN item 2"}}
 

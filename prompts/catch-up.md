@@ -12,9 +12,9 @@ A one-off, for a product that exists without a product definition. First set the
 >
 > Rules:
 > - From the user's side: who it's for, what it does and why, and how it behaves today. Product decisions only; never a description of the code, screens or layouts.
-> - Tag every statement [confirmed] (an explicit decision or note), [observed] (seen in behaviour or tests) or [inferred] (needs checking). Anything taken only from agent memory is [inferred] until the owner confirms it. Never present an inference as fact.
+> - Tag every statement [confirmed] (an explicit decision or note), [observed] (seen in behaviour or tests) or [inferred] (needs checking). Anything taken only from agent memory is [inferred] until the owner confirms it. Never present an inference as fact. As the owner confirms or corrects each statement, drop its tag: the tags are for the catch-up review, not the finished product definition.
 > - Put every unknown, conflict or suspected bug in that page's Open questions, phrased so the team can answer quickly.
-> - Draft a decision record (status: Proposed) only for a past choice where a rejected alternative is known and likely to be proposed again; cite it. Other reasons go in the product definition as short whys.
+> - Draft a decision record only for a past choice where a rejected alternative is known and likely to be proposed again; cite it. Other reasons go in the product definition as short whys.
 > - Keep it short. Delete sections with nothing specific to say rather than filling them with guesses.
 >
 > Output: the pages, the draft decisions, the open questions grouped by owner or area, and a list of what you took from agent memory, so the owner can confirm it. Once it's confirmed, suggest which memory entries the product definition now makes redundant, but don't delete them.
