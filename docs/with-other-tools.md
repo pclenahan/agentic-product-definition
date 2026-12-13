@@ -21,6 +21,7 @@ What the author uses, and what the setup skill recommends. Which skills to use i
 * **Install** (skip any you already have, for example synced from your claude.ai account):
   * `claude plugin install superpowers@claude-plugins-official`
   * `npx skills add mattpocock/skills --skill grill-me --skill grilling -g -a claude-code` (grill-me relies on the grilling skill; `-g` installs for you rather than into the project)
+  * Install just these two, not all of Matt Pocock's skills: several of the others (planning, TDD, PRDs, reviews) overlap with Superpowers.
 * **Design specs folder:** `docs/superpowers/`.
 * **Guard-rails:**
   * Superpowers' end-of-branch step offers a local merge. Always choose the pull request: that's where the merge gate is.
