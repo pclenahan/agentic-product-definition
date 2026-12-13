@@ -24,7 +24,7 @@ The product definition: what {{PRODUCT_NAME}} does and why, as it stands today. 
 
 ## Users
 
-* ***User class:*** *who they are, what they need, the skills they bring that shape how they use the product ("comfortable with everyday Excel, not formulas"), their context.*
+* ***User class:*** *who they are, what they need, the skills they bring that shape how they use the product ("confident with basic and mid-level Excel", "knows the store layout by heart"), their context.*
 
 ## Key journeys
 
