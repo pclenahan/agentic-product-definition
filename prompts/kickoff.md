@@ -7,6 +7,6 @@ For the moments your coding tool's normal process doesn't cover: the product def
 > - **New product:** `docs/product/overview.md`, following its template.
 > - **Major feature:** its feature page or pages, from `docs/product/_subpage-template.md`, plus anything it changes in the overview (users, goals, non-goals, anti-goals). Mark it **not built yet**. Note any known future need that should shape choices made now; the order of phases belongs in the epic, not here.
 >
-> Record any significant choice in `docs/decisions/`. Use your brainstorming or grilling skill to question me, and don't ask what the product definition or my notes already settle. Product only: who it's for, what it does and why, and how it behaves; nothing about how it's built. Keep it short: delete sections with nothing specific to say. Stop when we've agreed it: no design spec, plan or code yet.
+> Put the reasons for choices in the product definition as short whys. Record a decision in `docs/decisions/` only for an alternative we rejected that's likely to be proposed again. Use your brainstorming or grilling skill to question me, and don't ask what the product definition or my notes already settle. Product only: who it's for, what it does and why, and how it behaves; nothing about how it's built. Keep it short: delete sections with nothing specific to say. Stop when we've agreed it: no design spec, plan or code yet.
 
 Then the normal flow takes over. For a major feature, each phase is built as its own change, and its design spec only adds detail.

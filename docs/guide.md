@@ -22,7 +22,7 @@ Agents build fast, but the product's intent usually lives in a few heads and in 
 **It works alongside your coding tool, not instead of it.** Tools like Superpowers, gstack or Spec Kit handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. Most write specs per change, and some keep a living behaviour spec, but none hold product-wide intent or enforce keeping it current. This process adds only the memory between changes:
 
 1. **Before a change,** the coding tool reads the product definition and decisions. Every answer already there is a question the coding tool doesn't ask again: who it's for, the goals, non-goals and anti-goals, the constraints, the words, what was decided and rejected. Over time, discussions get shorter and focus on what's new.
-2. **After a change,** whatever the coding tool settled and built that the next agent will need goes back into the product definition, and new decisions into decision records. Everything else stays in the tool's design spec, frozen.
+2. **After a change,** whatever the coding tool settled and built that the next agent will need goes back into the product definition, and any decision worth a record (section 5) into a decision record. Everything else stays in the tool's design spec, frozen.
 
 Read, flag conflicts, write back, and pass the merge gate: that's the whole interface, so any tool can be swapped in.
 
@@ -44,7 +44,7 @@ Plus one single file, **`docs/status.md`**: one screen on what's running, in fli
 
 **What, why and behaviour, not implementation.** The product definition says what the product does, the why (its motivation: a user need, a business reason or a real-world constraint, never "because that's how the code works"), and how it behaves: flows, rules, states, and what users and connected systems see. How it's built (architecture, code structure, data models, libraries) belongs in the coding tool's design spec, which is outside the scope of this process.
 
-**The litmus test:** would a user, a tester or the product owner notice if this changed? If yes, it's a product decision someone should approve, and it belongs in the product definition. If only an engineer would notice, it's an implementation choice: leave it to the design spec and the code. Behaviour outlasts implementation, and an agent builds exactly what's written, including any implementation detail slipped in by accident. When a technical limit forces a product choice, the choice goes in the product definition and the limit in the decision record's context, so it can be revisited if the limit goes away. To pass on a hint without constraining, mark it *suggested* (section 4).
+**The litmus test:** would a user, a tester or the product owner notice if this changed? If yes, it's a product decision someone should approve, and it belongs in the product definition. If only an engineer would notice, it's an implementation choice: leave it to the design spec and the code. Behaviour outlasts implementation, and an agent builds exactly what's written, including any implementation detail slipped in by accident. When a technical limit forces a product choice, the choice goes in the product definition, and a decision record keeps the limit and the alternative it ruled out, since that alternative will come up again once the limit goes away. To pass on a hint without constraining, mark it *suggested* (section 4).
 
 **The UI.** The product definition holds the UI intent and high-level flows ("shopping mode is calm and glanceable"; "add at home → appears on the shopper's phone → ticked in the shop"), never screens or controls. A style guide, as a shared page, holds the system (palette, type, tone). Each design spec holds its feature's detail; the code holds exact values. **Don't change what people see without saying so in the PR.**
 
@@ -103,10 +103,10 @@ One file per decision, `docs/decisions/NNNN-<slug>.md`, from [`0000-template.md`
 1. **Never rewritten.** A change is a new record that supersedes the old one, in whole or item by item ("Partly supersedes 0004, item 2"). Numbers are never reused.
 2. **Status-only edits are the agent's job at merge:** *Proposed → Accepted*, and *Superseded by NNNN* on the old record.
 3. **Alternatives considered is required,** with why each was rejected. It stops agents suggesting the rejected option again. It can link to the approaches section of the design spec rather than repeat it.
-4. **Only what's worth it:** record a decision when it's hard to reverse, affects other areas, or is likely to be questioned.
+4. **Only two cases are worth a record:** the decision **changes or reverses something already established** (in the product definition or an earlier decision), or it **rejects a plausible alternative that's likely to be proposed again** and no non-goal already rules out. Everything else goes in the product definition with a short why. For a new product or feature, that's most choices: otherwise you'd have hundreds of records.
 5. **Parallel sessions** get their decision numbers allocated up front.
 
-Decisions discussed in a design (a comparison table, say) become records at merge. The product definition always holds the assembled current state.
+Decisions discussed in a design (a comparison table, say) become records at merge only if they meet that bar; otherwise their outcome and why go in the product definition. The product definition always holds the assembled current state.
 
 ## 6. The contract, and choices during a build
 
@@ -119,7 +119,7 @@ Decisions discussed in a design (a comparison table, say) become records at merg
 >    * **Noticeable:** a user, a tester or the owner would notice if it changed.
 >    * **New:** the product definition doesn't already say it. If it partly does, update that line rather than add one.
 >
->    A choice between product alternatives also gets a decision record. The approach, architecture, tasks and UI detail stay in the spec.
+>    A choice that changes something established, or rejects an alternative likely to come up again, also gets a decision record (section 5). The approach, architecture, tasks and UI detail stay in the spec.
 
 Where a design spec and the product definition disagree, the product definition wins. Each design spec opens with a snapshot line ("Design only, not built yet", or "Snapshot as built in PR #N; current truth is the product definition") and gets an **As built** note at close.
 
