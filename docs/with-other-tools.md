@@ -16,7 +16,7 @@ Most tools write specs per change, and OpenSpec keeps a living behaviour spec. N
 
 ## Recipe: Superpowers plus grill-me
 
-What the author uses, and what the setup skill recommends. Which skills to use is a personal choice, so install them for yourself, not into the project, unless your team agrees otherwise.
+This process was developed and tested alongside these two tools on a real project, so this is the combination the setup skill recommends. Which skills to use is a personal choice, so install them for yourself, not into the project, unless your team agrees otherwise.
 
 * **Install** (skip any you already have, for example synced from your claude.ai account):
   * `claude plugin install superpowers@claude-plugins-official`
