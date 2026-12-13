@@ -25,7 +25,7 @@ One agreed, current **product definition**, shared by every agent and every pers
 * **A contract for your coding tool:** read the product definition first, respect its intent (flag conflicts rather than resolving them quietly), and update it as part of every change.
 * **A merge gate:** every PR either updates the product definition or explicitly notes that no change was needed. Enforced, not left to discipline.
 
-It works alongside your agentic coding tool and skills (Superpowers, a grilling skill, Spec Kit, Kiro…) and says nothing about how they discuss, design or build a change. It gives them a place to read before a change, so they don't ask again what's already settled, and a place to write back what the next agent will need. Nor is it product planning: planning decides what to build; this makes sure every change gets built true to the product's intent.
+It works alongside your agentic coding tool and skills (Superpowers, a grilling skill, Spec Kit, Kiro…) and says nothing about how they discuss, design or build a change. It gives them a place to read before a change, so they don't ask again what's already settled, and a place to write back what the next agent will need. **It's not about planning; it's about context for execution:** planning decides what to build, and this makes sure every change gets built true to the product's intent.
 
 ## What's here
 

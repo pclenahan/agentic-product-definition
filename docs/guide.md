@@ -15,7 +15,9 @@ The [README](../README.md) gives the short version. [`kit/`](../kit) holds files
 
 Agents build fast, but the product's intent usually lives in a few heads and in agent memory nobody can review. So decisions get quietly reversed, agents guess, and every session starts without product knowledge.
 
-**The fix:** one agreed, current **product definition**, kept true by the agents as part of every change, with a merge gate that won't let it fall behind. It isn't product planning, which decides what to build next.
+**The fix:** one agreed, current **product definition**, kept true by the agents as part of every change, with a merge gate that won't let it fall behind.
+
+**It's not about planning; it's about context for execution.** Planning decides what to build next. This gives every agent building a change the product context it needs to build it right.
 
 **It works alongside your coding tool, not instead of it.** Tools like Superpowers, a grilling skill, Spec Kit or Kiro handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. It adds only the memory between changes:
 
