@@ -1,6 +1,6 @@
 # {{PRODUCT_NAME}}
 
-The product definition: what {{PRODUCT_NAME}} does and why, as it stands today. Where a design spec disagrees, this is right. Main sections describe what's built; anything else is marked **not built yet** or sits under *Next* or *Later*.
+The product definition: what {{PRODUCT_NAME}} does and why, as it stands today. Where a design spec disagrees, this is right. Main sections describe what's built; anything else is marked **not built yet**, and future needs go under *Known future needs*.
 
 <!-- Keep it short. Delete any section with nothing specific to say, and delete the italic hints as you fill each one. -->
 
@@ -38,10 +38,11 @@ The product definition: what {{PRODUCT_NAME}} does and why, as it stands today. 
 
 * *What's taken as true but unproven.*
 
-## Next and later
+## Known future needs
 
-* **Next:** *intent and rough shape.*
-* **Later:** *one line each, or a link to its ticket.*
+*Only future needs that should shape choices made now, each with what it affects. Not a roadmap: what to build when lives in your plan and on the board.*
+
+* ***Need:*** *what it affects now. "Will need to work offline: don't assume a connection when storing or syncing data."*
 
 ## Pages
 

@@ -24,9 +24,9 @@ Part of the [product definition](../overview.md). **Built** / **Partly built** (
 
 1. *Given … when … then …*
 
-## Next and later
+## Known future needs
 
-*Optional.* **Next:** *…* **Later:** *one line, or a ticket link.*
+*Optional. Only future needs that should shape choices made now, each with what it affects. Not a roadmap.*
 
 ## Open questions
 

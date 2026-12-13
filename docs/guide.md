@@ -56,13 +56,13 @@ The contract and the merge gate apply to every change. How much design and discu
 |---|---|---|
 | **Small change** (a fix, a tweak) | A ticket, or none | Usually "no change needed", or a line edited |
 | **Feature** (a new capability in one area) | A ticket | The area's page updated |
-| **Major feature** (several areas, or several releases) | An epic or parent ticket; one ticket per phase | Kicked off first: intent and phases written in, marked not built yet; detail added as each phase merges |
+| **Major feature** (several areas, or several releases) | An epic or parent ticket; one ticket per phase | Kicked off first: intent written in, marked not built yet; detail added as each phase merges |
 
-**Before designing a feature,** a few product questions are easy for a design conversation to skip. Make sure they're settled, in the product definition or in the conversation (with your coding tool): how deep it goes, what's now, next and later, scale, what happens to existing users and data, how success is measured, and sensitive data. For anything feature-sized or bigger, stress-test the intent (with a grilling skill, say) before design.
+**Before designing a feature,** a few product questions are easy for a design conversation to skip. Make sure they're settled, in the product definition or in the conversation (with your coding tool): how deep it goes, what's in scope now and any known future need that should shape it, scale, what happens to existing users and data, how success is measured, and sensitive data. For anything feature-sized or bigger, stress-test the intent (with a grilling skill, say) before design.
 
-**A new product or a major feature starts with a kickoff** ([`prompts/kickoff.md`](../prompts/kickoff.md)), because your coding tool's normal process would go straight to a design. Before any design, the kickoff writes the product definition: for a major feature, its intent, goals, non-goals and **phases** (now, next, later), marked not built yet. Each phase is then built through the normal flow, and its design spec only adds detail.
+**A new product or a major feature starts with a kickoff** ([`prompts/kickoff.md`](../prompts/kickoff.md)), because your coding tool's normal process would go straight to a design. Before any design, the kickoff writes the product definition: for a major feature, its intent, goals, non-goals and any known future needs, marked not built yet. The order of phases goes in the epic, not the product definition. Each phase is then built through the normal flow, and its design spec only adds detail.
 
-**Phases, not priorities.** With agents, building is cheap; the question is what you know enough to specify. Specify *now* fully; give *next* its intent and rough shape; give *later* one line or a ticket link. Detail for later phases is wasted (the first phase may change it) and invites the agent to build ahead. Cheap still isn't free: every feature is something users must understand and something to keep true.
+**Specify what's being built; mention the future only where it shapes today.** The product definition isn't a roadmap: what to build when lives in your plan, the epic and the board. Specify the current work fully. Later work appears only as a **known future need**, and only if it should shape choices made now ("will need to work offline" changes how data is stored today). Detail for later work is wasted, since the first phase may change it, and it invites the agent to build ahead. With agents, building is cheap, but not free: every feature is something users must understand and something to keep true.
 
 ## 4. Writing the product definition
 
@@ -72,7 +72,7 @@ The contract and the merge gate apply to every change. How much design and discu
 
 1. **Intent:** what it's for and who it serves, a short *How it's used* scenario, **non-goals** (so agents don't helpfully add them) and **anti-goals** (outcomes that count as failure even if it technically works; agents use these most).
 2. **Rules:** what users can do and what happens, one numbered rule per line, each with a short **why** (the motivation, not the technical reason) when it isn't obvious. Agents make judgement calls with the why.
-3. Optional, only when they decide something: **examples** with known right answers (best where rules have right answers; they become tests), **phases**, **decisions**, **open questions** with an owner, and **checked** (dated acceptance or measured results, as pointers).
+3. Optional, only when they decide something: **examples** with known right answers (best where rules have right answers; they become tests), **known future needs**, **decisions**, **open questions** with an owner, and **checked** (dated acceptance or measured results, as pointers).
 
 **Fixed, open or suggested.** Rules are fixed unless marked. **Open:** the builder chooses, within the limits stated. **Suggested:** a starting point, not a requirement. This replaces "ideally", "TBD" and "engineering to determine", which a human team resolved in meetings and an agent can only guess at.
 
@@ -87,7 +87,7 @@ The contract and the merge gate apply to every change. How much design and discu
 **Writing rules:**
 
 1. **Omit what has nothing specific to say.** No "should be fully tested", no "user friendly". An empty heading is better deleted.
-2. **True today.** Main sections describe what's built. Unbuilt intent is marked **not built yet** or sits under *Next* or *Later*.
+2. **True today.** Main sections describe what's built. Unbuilt intent is marked **not built yet**; future needs go under *Known future needs*.
 3. **One vocabulary.** The glossary's words, used the same way in docs, UI copy, logs and alerts.
 4. **From the user's side,** and never a description of the code.
 5. **Link, don't copy.** Cite decisions by number; link shared pages.

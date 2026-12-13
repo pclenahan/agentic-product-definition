@@ -22,11 +22,11 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 
 **Litmus test:** would a user, a tester or {{OWNER_NAME}} notice if it changed? Then it's a product decision: it goes in the product definition. If only an engineer would, it stays in the design spec or the code. UI: intent and flows only. **Don't change what people see without saying so in the PR.**
 
-**Before designing a feature,** make sure these are settled, in the product definition or in the conversation with {{OWNER_NAME}}: how deep it goes; what's now, next and later; scale; what happens to existing users and data; how success is measured; sensitive data.
+**Before designing a feature,** make sure these are settled, in the product definition or in the conversation with {{OWNER_NAME}}: how deep it goes; what's in scope now, and any known future need that should shape it; scale; what happens to existing users and data; how success is measured; sensitive data.
 
 **Choices during a build:** product choice → write it in and list it under the PR's `## Assumptions`; can't choose sensibly, or it contradicts a decision → a question for {{OWNER_NAME}}; technical choice → the As built note or the code. Unattended: take the option closest to what {{OWNER_NAME}} said, list it under `## Assumptions`, and keep going.
 
-**Major features** (several areas or releases): before any design, write the intent and phases (now, next, later) into the product definition, marked not built yet; then one ticket per phase.
+**Major features** (several areas or releases): before any design, write its intent, goals, non-goals and any known future needs into the product definition, marked not built yet. Phases go in the epic, one ticket per phase.
 
 **One home for each thing:** the glossary is in the overview, decisions in `docs/decisions/`, the style guide in `docs/product/shared/` (or one file it links to). If a skill wants its own glossary, decision log or style file, write to these instead.
 
