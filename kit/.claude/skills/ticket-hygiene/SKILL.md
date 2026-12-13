@@ -1,91 +1,78 @@
 ---
 name: ticket-hygiene
-description: Use when picking up a ticket, making a product choice during a build, writing or updating a PR description, proposing to close a GitHub issue, ending a session or writing a status report, or finding a follow-up, assumption or bug mid-work. Covers which doc is the source of truth, reading before planning, choices during a build, "Part of #N" and the Assumptions/Docs/Follow-ups PR sections, the closing check, and the end-of-session sweep.
+description: Use when picking up a ticket, making a product choice during a build, writing a PR description, proposing to close an issue, or ending a session. Covers reading first, sizing the change, choices during a build, PR sections, the closing check and the end-of-session sweep.
 ---
 
 # Ticket hygiene
 
-Every session starts with no memory, so the docs and the board are the project's memory. Keep them true, so a fresh session reading only them gets an accurate picture and doesn't remake or contradict decisions already made. The owner may not read the product definition often; they rely on the written trail (PR sections, the closing comment) to see that it was checked and updated.
+Each session starts with no memory, so the docs and the board are the project's memory. Keep them true. If the project has the hook (`.claude/hooks/ticket_hygiene.py`) and it blocks a command, do what its message says; don't work around it.
 
-If the project has the hook (`.claude/hooks/ticket_hygiene.py`), it blocks: `gh issue close` without a complete closing check (section 6); PR bodies with Closes/Fixes/Resolves #N; PR bodies missing a required section (section 4). Don't work around it; if it blocks, do what its message says.
+## 1. Pick up: read first, then size it
 
-## 1. Which doc says what
+Read the product definition sections and decisions the ticket links to, plus anything else the work touches. Open the plan (or a small change's PR) with **Read first:** and what you read.
 
-1. **`docs/product/`** (the product definition): the single source of **current intent**. If it's not in the product definition, it isn't decided.
-2. **`docs/decisions/`** (product decisions): the **why**. Never rewritten; a change is a new record that supersedes. Status-only edits are yours to make at merge.
-3. **Design specs and plans** (the coding tool's folder): **snapshots**, true when built, then frozen apart from an As built note. Each opens with a snapshot line. Where a design spec and the product definition disagree, **the product definition wins**.
-4. **`docs/status.md`**: now. **The board**: what's left, in which ticket.
+* **Small change:** build it.
+* **Feature:** grill the owner, then a design spec and plan.
+* **Major feature:** grill, then a design spec with the requirements, the phases (now / next / later) and a roll-up map (which part goes to the overview, which page, which shared page). One ticket per phase.
 
-## 2. Picking up a ticket: read first
+**Grilling:** one question at a time, numbered options and a recommendation. Ask only what this change needs:
 
-Before brainstorming or planning, read the product definition sections and decision records the ticket links to, plus anything else the work touches (search the product definition for the feature's words). Open the plan, or for a small ticket the first PR, with a line: **Read first:** the sections and records read.
+1. Who is it for, and what problem does it solve, in their words?
+2. How deep: a checklist item, solid for the common case, or fully built out?
+3. What's out of scope, and what would count as failure even if it works?
+4. What's fixed, and what can the builder choose?
+5. What's in this phase, and what's next or later?
+6. Typical and maximum scale?
+7. What happens to existing users and data, and how is it switched on?
+8. How will we know it worked?
+9. Sensitive data, permissions or legal limits?
+10. Any cases with known right answers?
+11. Which decisions does it touch?
 
-## 3. Choices during a build
+Parallel sessions: get decision numbers allocated up front.
 
-1. **Product choice** (anything users would notice, or that changes how the product is run): make it sensibly, write it into the product definition in the same PR, and list it under `## Assumptions`. The owner reviews at merge.
-2. **Question for the owner** (numbered, with a recommendation) only when the options really depend on what the owner wants, or when a choice would go against an existing decision. **Never quietly work around a decision:** raise it, recommending "follow it" or "supersede it with a new record".
-3. **Technical choice** (invisible to users; a visible change is never a technical choice): decide; record it in the design spec's As built note or the code, not the product definition. Add a decision record only if it constrains the product.
+## 2. Choices during a build
 
-Unattended runs: take the option closest to what the owner said, record it under `## Assumptions`, and keep going.
+1. **Product choice** (anything users would notice): make it sensibly, write it into the product definition, and list it under `## Assumptions`.
+2. **Question for the owner**, numbered with a recommendation: only when it depends on what the owner wants, or goes against a decision.
+3. **Technical choice:** decide; note it in the As built note or the code. A visible change is never a technical choice.
 
-## 4. PR descriptions
+Unattended: take the option closest to what the owner said, list it under `## Assumptions`, keep going.
 
-Start with "Part of #N" (never Closes/Fixes/Resolves), each ticket on its own line. A PR that only writes a ticket's design or plan says "Spec for #N"; one that only prepares the ground says "Prepares #N"; a status-only update says "Records #N". When the design **is** the ticket's goal, its PR is "Part of #N". Keep the usual content (what changed and why, tests, your calls for the owner to check, how to try it). **Visible changes:** summarise each in a line, linking to the design spec; don't repeat its detail. Never change what people see without listing it. Then:
+## 3. PR descriptions
 
-1. **Code PRs** (any changed file outside `docs/` that isn't Markdown), each section with content:
-   1. `## Assumptions`: each product choice, with the product definition section that now says it; or `None`.
-   2. `## Docs`: what changed in the product definition, product decisions, design specs and status; or `None needed because …`.
-   3. `## Follow-ups`: each item → #N or "no ticket because …"; or `None`.
-2. **Docs-only PRs:** `## Follow-ups` only.
+First line: "Part of #N" (never Closes/Fixes/Resolves). A PR that only writes the design says "Spec for #N"; groundwork says "Prepares #N"; a status-only update says "Records #N". Fill in the PR template: what changed, **Visible changes** (one line each, linking to the design spec, or "None"), the merge gate boxes, and:
 
-Merge gate (in the PR template): product definition updated **or** explicitly noted "no change needed"; new product decision recorded **or** none made; product definition cites any new or superseded decision numbers; linked ticket.
+* **Code PRs** (any changed file outside `docs/` that isn't Markdown): `## Assumptions`, `## Docs` and `## Follow-ups`, each with content or "None".
+* **Docs-only PRs:** `## Follow-ups`.
 
-## 5. Tickets and follow-ups
+Every follow-up gets a ticket or "no ticket because …".
 
-1. **Ticket shape:** a one-line goal, a *Done when* checklist, links to product definition sections by name and to decision records.
-2. **When work becomes a ticket:** if it's outside the current ticket's scope, or won't be finished before this ticket closes.
-3. **Follow-up capture:** before finishing a PR description, status update or closing comment, list every follow-up, assumption and "later" item. Each gets a new issue or a line "no ticket because …".
-4. **Done enough is fine:** when the work is built and accepted, recommend closing; move leftovers to a new ticket.
+## 4. Closing check
 
-## 6. Closing check (before recommending a close)
+You check and recommend, the owner says yes, you close. Releasing is separate from closing.
 
-Every close goes through one door: you do the check and recommend → the owner says yes → you close. Releasing is separate from closing: a ticket never waits for a release.
-
-1. **Done when:** verify each item against code, tests or the running product, then tick it. Anything not done → move it to another ticket and tick it with "→ moved to #N". An item the plan changed is reworded to what was done, never ticked on its old wording.
-2. **Acceptance** (if the project uses the gate; see CLAUDE.md): a *Done when* item of its own, never skipped.
-3. **Product definition:** the sections describing this say what was built.
-4. **Design spec:** an **As built (PR #N, date)** note listing where the build differs (including UI detail), and the snapshot line.
-5. **Product decisions:** new records if needed; statuses updated (Accepted, Superseded by).
-6. **Status:** `docs/status.md` updated if affected.
-7. **Post the closing comment** on the issue, each box ticked once confirmed. Leave a box unticked, with a line saying what's missing, if it isn't done.
+1. Verify each *Done when* item and tick it. Move anything unfinished to another ticket ("→ #N"). Reword items the plan changed to what was done.
+2. Make sure the product definition says what was built, the design spec has its **As built (PR #N, date)** note and snapshot line, and decision statuses are updated.
+3. Post this comment on the issue, ticking each box only once confirmed:
 
    ```markdown
    **Closing check**
 
-   - [x] **Done-when items verified and ticked** (any moved: "→ #N")
-   - [x] **PRs all merged or closed:** every "Part of #N" PR, each with a one-line summary of its Docs section
-   - [x] **Assumptions approved** at merge: one line each with its PR, or "None made"
-   - [x] **Product definition checked and current:** links to the sections that describe this
-   - [x] **Design spec finished:** As built note and snapshot line in place, or "No design spec"
-   - [x] **Visible changes summarised:** one line each, linking to the design spec's As built note; or "None"
-   - [x] **Product decisions added or not needed:** links, or "None needed because …"
-   - [x] **Leftovers and follow-ups ticketed:** each → #N, or "None"
+   - [ ] **Done-when items verified and ticked** (any moved: "→ #N")
+   - [ ] **PRs all merged or closed:** each "Part of #N" PR, with a one-line summary
+   - [ ] **Assumptions approved** at merge, or "None made"
+   - [ ] **Product definition current:** links to the sections
+   - [ ] **Design spec finished:** As built note, or "No design spec"
+   - [ ] **Visible changes summarised**, or "None"
+   - [ ] **Product decisions added**, or "None needed because …"
+   - [ ] **Follow-ups ticketed**, or "None"
    ```
 
-8. **Ask the owner** to close, one numbered line per ticket. On their yes: `gh issue close N`.
+4. Ask the owner, one numbered line per ticket. On yes: `gh issue close N`.
 
-## 7. End-of-session sweep
+## 5. End of session
 
-Rewrite `docs/status.md`. Then bring the owner these lists, with a recommendation for each item:
+Rewrite `docs/status.md`. Then list for the owner, with a recommendation each: issues closed without a closing check, and open issues whose "Part of" PRs have all merged.
 
-1. **Closed without a check:** issues closed since the last sweep with no `**Closing check**` comment. Recommend: do the check now, or reopen.
-2. **Lingering:** open issues whose "Part of" PRs are all merged. Recommend: close (after the check) or keep open, saying what's left.
-
-```bash
-gh issue list --state closed --search "closed:>=YYYY-MM-DD" --json number,title
-gh pr list --state all --search '"Part of #N" in:body' --json number,state
-```
-
-## Known limits
-
-The hook checks that the trail exists and is complete, not that it's true: the owner's yes and a periodic cold read are the checks on truth. It only sees commands Claude runs; the sweep catches the rest.
+The hook checks the trail exists, not that it's true: the owner's yes and a periodic cold read check the truth.

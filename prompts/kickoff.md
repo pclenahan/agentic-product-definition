@@ -1,21 +1,21 @@
 # Kickoff prompts
 
-For a new product, after the kit is in place (see the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md)). Run each in Claude Code, in order. Replace anything in {{braces}}.
+For a new product, once the kit is in place. Run in order; replace anything in {{braces}}.
 
-## 1. Write the requirements brief
+## 1. Brief
 
-Often easier in a chat (with Claude in a project, say) than in Claude Code. Paste the result into `docs/requirements-brief.md`.
+Often easiest in a chat. Keep the result as `docs/brief.md` (history only, once the overview exists).
 
-> I'm starting a new product: {{one-paragraph description}}. Interview me, one question at a time with numbered options where it helps, to fill in the requirements brief template (attached). Tag each item **[decided]** if I've clearly settled it, or **[open]** if not. Cover users, what it should and shouldn't do, constraints, risks and the thinnest end-to-end slice we could build first.
+> I'm starting a new product: {{one paragraph}}. Interview me one question at a time, with numbered options where it helps, and write a short brief: vision (and any deadline), users, what it should and shouldn't do, constraints, risks, and the thinnest end-to-end slice to build first. Tag each item **[decided]** if I've settled it, or **[open]**. Nothing generic: leave out anything I haven't said something specific about.
 
-## 2. Brief → product definition
+## 2. Brief → overview
 
-> Read docs/requirements-brief.md and the guide's sections on the product definition. Use brainstorming to turn the brief into docs/product/overview.md, following its template. Treat items marked [decided] as settled, and work through the [open] items and open questions with me, one at a time. Apply the litmus test: product decisions only, nothing about how it's built. Record any significant decisions in docs/decisions/, starting at 0001.
+> Read the brief and docs/product/overview.md. Brainstorm the brief into the overview, following its template. Treat [decided] items as settled; work through the [open] ones with me, one at a time. Product decisions only, nothing about how it's built. Keep it short: delete sections with nothing specific to say. Record significant decisions in docs/decisions/, from 0001.
 
-## 3. Stress-test it
+## 3. Grill
 
-> Grill me on docs/product/overview.md, one question at a time, until the intent, goals, non-goals and anti-goals are sharp enough that an agent couldn't misread them. Focus on what would count as failure even if it technically works. Update the overview and decisions as we go.
+> Grill me on docs/product/overview.md, one question at a time, until the intent, goals, non-goals and anti-goals are sharp enough that an agent couldn't misread them. Update the overview and decisions as we go.
 
 ## 4. Walking skeleton
 
-> Read CLAUDE.md, docs/status.md and docs/product/overview.md. Propose the thinnest end-to-end slice that proves the whole path works, as a ticket with a one-line goal, a Done when checklist and links to the overview sections it touches. Don't build it until I've agreed the ticket.
+> Read CLAUDE.md, docs/status.md and the overview. Propose the thinnest end-to-end slice as a ticket: a one-line goal, a Done when list, links to the overview sections. Don't build it until I agree.

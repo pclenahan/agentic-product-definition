@@ -1,89 +1,58 @@
-# {{PRODUCT_NAME}}: product overview
+# {{PRODUCT_NAME}}
 
-The product definition: **what** {{PRODUCT_NAME}} does and **why**, as it stands today. It's the single source of current intent. Where a design spec and this page disagree, this page is right. Update it in the same PR as any change of intent.
+The product definition: what {{PRODUCT_NAME}} does and why, as it stands today. Where a design spec disagrees, this is right. Main sections describe what's built; anything else is marked **not built yet** or sits under *Next* or *Later*.
 
-Anything in a main section is **built**. Anything not built is in *Scope and phases* or marked **not built yet**. Headings are unnumbered so links to them stay stable.
-
-<!-- Sections marked (Larger) are optional for small products. Delete the hints in italics as you fill each section. -->
-
-## Doc map
-
-*The other product definition pages and when to read them.*
-
-1. [Feature area map](#feature-area-map) below lists each feature page.
-2. `docs/product/shared/`: things several areas rely on.
-3. `docs/decisions/README.md`: why things are the way they are.
-4. `docs/status.md`: what's happening now.
+<!-- Keep it short. Delete any section with nothing specific to say, and delete the italic hints as you fill each one. -->
 
 ## Intent
 
-*What the product is and why it exists, in a few sentences.*
+*What it is, who it's for and why it exists, in a few sentences.*
 
 **Success looks like:** *a concrete scene: who is doing what, and what has gone right.*
 
 ## Goals
 
-1. *What the product must achieve. Keep it to a handful.*
+1. *What it must achieve. A handful, ranked.*
 
 ## Non-goals
 
-1. *What it deliberately doesn't do, so agents don't helpfully add it. Add "(for now)" if it may change.*
+1. *What it deliberately doesn't do, so agents don't helpfully add it. "(for now)" if it may change.*
 
 ## Anti-goals
 
-*Outcomes that count as failure even if the product technically works. Agents use this section more than any other.*
-
-1. *…*
+1. *Outcomes that count as failure even if it technically works.*
 
 ## Users
 
-### *User class 1*
+* ***User class:*** *who they are, what they need, how technical they are, their context.*
 
-*Role, goals, how technical they are, the context they use the product in, what frustrates them.*
-
-## Key journeys (Larger)
+## Key journeys
 
 1. *The few end-to-end flows that matter most, as short steps from the user's side.*
 
-## Roles and permissions (Larger)
-
-*Who can see and do what.*
-
-## Scope and phases
-
-*What's built today, and what's planned. Mark anything unbuilt clearly.*
-
 ## Constraints
 
-*Limits the product must work within: legal, business, technical. Imposed architecture belongs here.*
+* *Limits it must work within (legal, business, technical) and measurable qualities, each with a number: performance, availability, privacy, accessibility.*
 
-## Non-functional requirements
+## Assumptions
 
-*Measurable qualities, each with a number or a testable statement: performance, availability, security, privacy, accessibility.*
+* *What's taken as true but unproven.*
 
-## Integrations and data (Larger)
+## Next and later
 
-*External systems and data flows, as a user or admin would recognise them.*
+* **Next:** *intent and rough shape.*
+* **Later:** *one line each, or a link to its ticket.*
 
-## Assumptions and dependencies
+## Pages
 
-*What's taken as true but unproven, and what the product depends on.*
-
-## Risks (Larger)
-
-1. *Risk.* **Mitigation:** *…*
-
-## Feature area map
-
-| Area | Intent | Page |
-|---|---|---|
-| *Area* | *One line* | [features/area.md](features/area.md) |
+| Page | Intent |
+|---|---|
+| [features/*area*.md](features/area.md) | *One line* |
+| [shared/*topic*.md](shared/topic.md) | *One line* |
 
 ## Glossary
 
-*The product's words, used the same way in docs, UI copy, logs and alerts.*
-
-* ***Term:*** *meaning.*
+* ***Term:*** *meaning, used the same way in docs, UI copy, logs and alerts.*
 
 ## Open questions
 

@@ -31,7 +31,7 @@ It doesn't replace your agentic coding tool (Superpowers, gstack, Spec Kit, Kiro
 
 | Path | What it is |
 |---|---|
-| [`docs/guide.md`](docs/guide.md) | The full guide: what goes in the product definition, how decisions work, the contract, the merge gate, starting a new product |
+| [`docs/guide.md`](docs/guide.md) | The guide: the three documents, sizing the process to the change, writing the product definition, decisions, the contract and the merge gate |
 | [`docs/Agentic-Product-Definition.pdf`](docs/Agentic-Product-Definition.pdf) | The slides, for presenting the idea |
 | [`kit/`](kit) | Copy-ready files, laid out as they'd sit in a project |
 | [`prompts/`](prompts) | Kickoff, feature and catch-up prompts |
@@ -41,22 +41,23 @@ It doesn't replace your agentic coding tool (Superpowers, gstack, Spec Kit, Kiro
 
 | File | Purpose |
 |---|---|
-| `CLAUDE.md` | Agent rules: where the truth lives, the contract, standing rules, working with the owner |
-| `docs/product/overview.md` | Product definition template |
-| `docs/product/features/_template.md`, `shared/_template.md` | Feature and shared page templates |
+| `CLAUDE.md` | Agent rules: where the truth lives, the contract, sizes, working with the owner |
+| `docs/product/overview.md` | The product definition's front page |
+| `docs/product/_template.md` | One template for feature pages and shared pages |
 | `docs/decisions/README.md`, `0000-template.md` | Decision index and record template |
 | `docs/status.md` | The "now" page, rewritten every session |
-| `docs/requirements-brief.md` | Input to the kickoff |
-| `.claude/skills/ticket-hygiene/SKILL.md` | Detailed rules: reading first, choices during a build, PR sections, closing check, end-of-session sweep |
-| `.claude/hooks/ticket_hygiene.py`, `.claude/settings.json` | Optional local hook that enforces the PR sections and closing check |
+| `.claude/skills/ticket-hygiene/SKILL.md` | Reading first, sizing and grilling, choices during a build, PR sections, closing check |
+| `.claude/hooks/ticket_hygiene.py`, `.claude/settings.json` | Local hook enforcing the PR sections and closing check (default for solo work) |
 | `.github/pull_request_template.md` | PR template with the merge gate |
-| `.github/workflows/merge-gate.yml` | Optional GitHub Action enforcing the merge gate, for teams |
+| `.github/workflows/merge-gate.yml` | GitHub Action enforcing the merge gate, for teams |
+
+It's deliberately small: agents read it before every change and people review it in every PR, so every line has to earn its place.
 
 ## Using it
 
 **Take what's useful.** Every file stands alone: copy the templates, or just the PR template, or just the decision format.
 
-**Or set up a whole project** with Claude Code: in your project, ask Claude to set it up from this repo, for example *"Set up the Agentic Product Definition process from github.com/pclenahan/agentic-product-definition"*. The skill asks a few settings (enforcement, acceptance gate, who approves), copies the kit, and walks you through the kickoff: requirements brief → product definition → stress-test → walking skeleton.
+**Or set up a whole project** with Claude Code: in your project, ask Claude to set it up from this repo, for example *"Set up the Agentic Product Definition process from github.com/pclenahan/agentic-product-definition"*. The skill asks a few settings (enforcement, acceptance gate, who approves), copies the kit, and walks you through the kickoff: a short brief → the overview → grilling → a walking skeleton.
 
 **For an existing product,** start with [`prompts/catch-up.md`](prompts/catch-up.md).
 

@@ -5,66 +5,53 @@ description: Use when setting up a new project with the Agentic Product Definiti
 
 # Agentic Product Definition: set up a project
 
-This skill copies the kit from this repository (`kit/`) into a target project, fills in its settings, and runs the kickoff. The process itself is explained in `docs/guide.md`; read sections 2, 3, 7 and 9 before starting.
+Copies the kit from this repository (`kit/`) into a target project, fills in its settings, and runs the kickoff. Read `docs/guide.md` first: it's short.
 
-## 1. Ask the settings (numbered, one message)
-
-Ask the owner, with a recommendation for each:
+## 1. Ask the settings (numbered, one message, a recommendation for each)
 
 1. **Product name** and a one-line description.
-2. **Owner's name** (who approves product decisions and merges PRs).
-3. **Feature workflow tool** and its docs folder (e.g. Superpowers → `superpowers`). Default: `superpowers`.
-4. **Enforcement:** local Claude Code hook (recommended for solo work), GitHub Action (recommended for teams), both, or neither.
-5. **Acceptance gate:** should a ticket require "seen working by the owner" before it closes? If yes, where (e.g. "on the test device", "on staging").
-6. **Approval:** owner merges every PR (recommended for solo work), or tiered: agents approve routine updates, a human approves significant product decisions.
+2. **Owner** (approves product decisions, merges PRs).
+3. **Coding tool's docs folder** for design specs and plans. Default: `superpowers`.
+4. **Enforcement:** local Claude Code hook (recommended solo), GitHub Action (recommended for teams), or both.
+5. **Acceptance gate:** must a ticket be "seen working by the owner" before it closes? If yes, where.
+6. **Approval:** owner merges every PR (recommended solo), or tiered: agents approve routine updates, a human approves significant product decisions.
 
 ## 2. Copy the kit
 
-From this repository's `kit/` into the target project's root, keeping paths:
+From `kit/` into the target project's root, keeping paths:
 
-* `CLAUDE.md` (if the project already has one, merge: add the kit's sections, keep the project's own rules, and show the owner the result)
-* `docs/product/overview.md`, `docs/product/features/_template.md`, `docs/product/shared/_template.md`
+* `CLAUDE.md` (if one exists, merge: add the kit's sections, keep the project's rules, show the owner)
+* `docs/product/overview.md`, `docs/product/_template.md`
 * `docs/decisions/README.md`, `docs/decisions/0000-template.md`
-* `docs/status.md`, `docs/requirements-brief.md`
+* `docs/status.md`
 * `.claude/skills/ticket-hygiene/SKILL.md`
 * `.github/pull_request_template.md`
-* If the hook was chosen: `.claude/hooks/ticket_hygiene.py` and `.claude/settings.json` (merge with any existing settings rather than overwriting)
-* If the Action was chosen: `.github/workflows/merge-gate.yml`
+* Hook: `.claude/hooks/ticket_hygiene.py` and `.claude/settings.json` (merge with existing settings)
+* Action: `.github/workflows/merge-gate.yml`
 
-Never overwrite an existing file without showing the owner the difference first.
+Never overwrite an existing file without showing the owner the difference.
 
 ## 3. Fill in the settings
-
-Replace the placeholders in the copied files:
 
 | Placeholder | Value |
 |---|---|
 | `{{PRODUCT_NAME}}`, `{{ONE_LINE_DESCRIPTION}}` | Setting 1 |
 | `{{OWNER_NAME}}` | Setting 2 |
 | `{{WORKFLOW_FOLDER}}` | Setting 3 |
-| `{{HOOK_NOTE}}` | ", enforced by a hook" if the hook was chosen; otherwise empty |
-| `{{ACCEPTANCE_RULE}}` | If on: "A ticket that changes anything users see needs a Done-when item 'seen working by {{OWNER_NAME}} {{where}}', never skipped. Releasing is separate from closing." If off: "No acceptance gate; tickets close after the closing check." |
-| `{{MERGE_NOTE}}` | Solo: "; Claude never merges". Tiered: "for significant product decisions (new or reversed decisions, changes to goals or non-goals); agents may approve routine updates" |
+| `{{HOOK_NOTE}}` | " (enforced by a hook)" if the hook was chosen; otherwise empty |
+| `{{ACCEPTANCE_RULE}}` | On: "A ticket that changes anything users see needs a Done-when item 'seen working by {{OWNER_NAME}} {{where}}'. Releasing is separate from closing." Off: "No acceptance gate; tickets close after the closing check." |
+| `{{MERGE_NOTE}}` | Solo: "; Claude never merges". Tiered: " that makes a significant product decision; agents may approve routine updates" |
 
-Remove the kit's instruction comments. Leave the italic hints in the templates: they're for whoever fills them in.
-
-If the Action was chosen, tell the owner how to make `merge-gate` a required check (repository Settings → Branches or Rules → require status checks).
+Remove the kit's instruction comments; keep the italic hints for whoever fills the pages in. If the Action was chosen, tell the owner how to make `merge-gate` a required check.
 
 ## 4. Commit
 
-One commit (or one PR, if the project already has a main branch others use): "Add Agentic Product Definition kit". List what was added and the settings chosen.
+One commit (or one PR, if others use the main branch): "Add Agentic Product Definition kit", listing the settings chosen.
 
-## 5. Kickoff (new products)
+## 5. Kickoff
 
-Follow `prompts/kickoff.md`, in order:
+New product: follow `prompts/kickoff.md` (brief → overview → grill → walking skeleton). Existing product: `prompts/catch-up.md`.
 
-1. **Requirements brief:** interview the owner one question at a time to fill `docs/requirements-brief.md`, tagging items [decided] or [open].
-2. **Brief → product definition:** brainstorm the brief into `docs/product/overview.md`. Treat [decided] items as settled; work through [open] ones with the owner. Record significant decisions from 0001.
-3. **Stress-test:** grill the owner on intent, goals, non-goals and anti-goals, one question at a time.
-4. **Walking skeleton:** propose the thinnest end-to-end slice as a ticket, and wait for agreement before building.
+## 6. Updating a project that uses an earlier version
 
-For an existing product, use `prompts/catch-up.md` instead of steps 1 and 2.
-
-## 6. Bringing an existing project up to date
-
-When the project already follows an earlier version of the process: compare its files with `kit/`, list the differences as numbered recommendations (adopt, adapt or skip, each with a reason), and change nothing until the owner agrees. Moving an existing spec or decision log into the kit's layout is a separate ticket.
+Compare its files with `kit/` and list the differences as numbered recommendations (adopt, adapt or skip, with a reason). Change nothing until the owner agrees.
