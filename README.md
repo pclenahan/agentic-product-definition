@@ -25,7 +25,7 @@ One agreed, current **product definition**, shared by every agent and every pers
 * **A contract for your coding tool:** read the product definition first, respect its intent (flag conflicts rather than resolving them quietly), and update it as part of every change.
 * **A merge gate:** every PR either updates the product definition or explicitly notes that no change was needed. Enforced, not left to discipline.
 
-It doesn't replace your agentic coding tool (Superpowers, gstack, Spec Kit, Kiro…): those handle each change well. Nothing in them manages the product memory across changes. That's the gap this fills. Nor is it product planning: planning decides what to build; this makes sure every change gets built true to the product's intent.
+It works alongside your agentic coding tool and skills (Superpowers, a grilling skill, Spec Kit, Kiro…) and says nothing about how they discuss, design or build a change. It gives them a place to read before a change, so they don't ask again what's already settled, and a place to write back what the next agent will need. Nor is it product planning: planning decides what to build; this makes sure every change gets built true to the product's intent.
 
 ## What's here
 
@@ -41,12 +41,12 @@ It doesn't replace your agentic coding tool (Superpowers, gstack, Spec Kit, Kiro
 
 | File | Purpose |
 |---|---|
-| `CLAUDE.md` | Agent rules: where the truth lives, the contract, sizes, working with the owner |
+| `CLAUDE.md` | Agent rules: where the truth lives, the contract, how a change lands |
 | `docs/product/overview.md` | The product definition's front page |
 | `docs/product/_template.md` | One template for feature pages and shared pages |
 | `docs/decisions/README.md`, `0000-template.md` | Decision index and record template |
 | `docs/status.md` | The "now" page, rewritten every session |
-| `.claude/skills/ticket-hygiene/SKILL.md` | Reading first, sizing and grilling, choices during a build, PR sections, closing check |
+| `.claude/skills/ticket-hygiene/SKILL.md` | PR wording and sections, the closing check and the end-of-session sweep |
 | `.claude/hooks/ticket_hygiene.py`, `.claude/settings.json` | Local hook enforcing the PR sections and closing check (default for solo work) |
 | `.github/pull_request_template.md` | PR template with the merge gate |
 | `.github/workflows/merge-gate.yml` | GitHub Action enforcing the merge gate, for teams |

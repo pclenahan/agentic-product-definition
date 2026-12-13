@@ -4,9 +4,9 @@ Replace anything in {{braces}}.
 
 ## Discuss first
 
-For a feature or a major feature (see the guide's section 3). A small change can go straight to a ticket.
+For a feature or a major feature. A small change can go straight to a ticket.
 
-> Don't change anything yet: let's discuss {{idea}}. Read the overview and the related pages and decisions first, and tell me whether you think it's a small change, a feature or a major feature. Then grill me using the ticket-hygiene skill's questions, one at a time, asking only the ones that matter. When we've agreed, write the ticket (or, for a major feature, the epic and a ticket for the first phase): a one-line goal, an "Agreed with {{owner}}" list, a Done when list, and links to the product definition sections and decisions it touches.
+> Don't change anything yet: let's discuss {{idea}}. Read the overview and the related pages and decisions first, and don't ask me what they already answer. Tell me whether you think it's a small change, a feature or a major feature. Then grill me on what's new, including anything CLAUDE.md says must be settled before designing a feature. When we've agreed, write the ticket (or, for a major feature, the epic and a ticket for the first phase): a one-line goal, an "Agreed with {{owner}}" list, a Done when list, and links to the product definition sections and decisions it touches.
 
 ## Pick up a ticket
 

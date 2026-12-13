@@ -1,6 +1,6 @@
 # NNNN. {{The decision, stated as a sentence}}
 
-<!-- Never rewritten: a change is a new record that supersedes this one, in whole or by item. Only the status changes, at merge. Record a decision only when it's hard to reverse, affects other areas, or is likely to be questioned. -->
+<!-- Never rewritten: a change is a new record that supersedes this one, in whole or by item. Only the status changes, at merge. Record a decision only when it's hard to reverse, affects other areas, or is likely to be questioned. Parallel sessions get their numbers allocated up front. -->
 
 * **Status:** Proposed | Accepted | Superseded by [NNNN](NNNN-slug.md) | Partly superseded by NNNN (items …)
 * **Date:** YYYY-MM-DD · **Decided by:** {{name}} · **Ticket:** #N · **Tags:** {{areas}}

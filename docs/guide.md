@@ -15,7 +15,14 @@ The [README](../README.md) gives the short version. [`kit/`](../kit) holds files
 
 Agents build fast, but the product's intent usually lives in a few heads and in agent memory nobody can review. So decisions get quietly reversed, agents guess, and every session starts without product knowledge.
 
-**The fix:** one agreed, current **product definition**, kept true by the agents as part of every change, with a merge gate that won't let it fall behind. It works with any agentic coding tool (Superpowers, Spec Kit, Kiro…): they handle one change well; this keeps the product's memory across changes. It isn't product planning, which decides what to build next.
+**The fix:** one agreed, current **product definition**, kept true by the agents as part of every change, with a merge gate that won't let it fall behind. It isn't product planning, which decides what to build next.
+
+**It works alongside your coding tool, not instead of it.** Tools like Superpowers, a grilling skill, Spec Kit or Kiro handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. It adds only the memory between changes:
+
+1. **Before a change,** the tool reads the product definition and decisions. Every answer already there is a question it doesn't ask again: who it's for, the goals, non-goals and anti-goals, the constraints, the words, what was decided and rejected. Over time, discussions get shorter and focus on what's new.
+2. **After a change,** whatever it settled that the next agent will need goes back into the product definition, and new decisions into decision records. Everything else stays in the tool's design spec, frozen.
+
+Read, flag conflicts, write back, and pass the merge gate: that's the whole interface, so any tool can be swapped in.
 
 **Keep it small.** Agents read the product definition before every change, and people review it in every PR. Every line costs reading time, upkeep and attention, so the test for any line is: *would an agent or a reviewer do something different without it?*
 
@@ -37,17 +44,17 @@ Plus **`docs/status.md`**: one screen on what's running, in flight, next and the
 
 ## 3. Fit the process to the size of the change
 
-The contract and the merge gate apply to every change. Only the ceremony around them grows.
+The contract and the merge gate apply to every change. How much design and discussion a change gets is your tool's call. What changes with size is only what happens to the product definition:
 
-| Size | Starts from | Before building | Product definition |
-|---|---|---|---|
-| **Small change** (a fix, a tweak) | A ticket, or none | Read first | Usually "no change needed", or a line edited |
-| **Feature** (a new capability in one area) | A ticket | Discuss and grill, then a design spec and plan | The area's page updated |
-| **Major feature** (several areas, or several releases) | An epic, or a parent ticket | Grill, then a design spec with phases and a roll-up map; one ticket per phase | Updated as each phase merges |
+| Size | Starts from | Product definition |
+|---|---|---|
+| **Small change** (a fix, a tweak) | A ticket, or none | Usually "no change needed", or a line edited |
+| **Feature** (a new capability in one area) | A ticket | The area's page updated |
+| **Major feature** (several areas, or several releases) | An epic or parent ticket; one ticket per phase | Updated as each phase merges, following the roll-up map |
 
-**Grilling** is the agent questioning the owner one question at a time until the intent can't be misread. The questions are in the [ticket-hygiene skill](../kit/.claude/skills/ticket-hygiene/SKILL.md). Ask only the questions that matter for this change.
+**Before designing a feature,** a few product questions are easy for a design conversation to skip. Make sure they're settled, in the product definition or in the conversation: how deep it goes, what's now, next and later, scale, what happens to existing users and data, how success is measured, and sensitive data. For anything feature-sized or bigger, stress-test the intent (with a grilling skill, say) before design.
 
-**A major feature's design spec** adds the requirements (in the product definition's shape, so they move straight across), the **phases** (now, next, later) and a **roll-up map**: where each lasting part goes (overview, feature page or shared page). As each phase merges, its part moves into the product definition, and the design spec becomes a frozen snapshot like any other.
+**A major feature's design spec** (written by your tool) also carries the requirements (in the product definition's shape, so they move straight across), the **phases** (now, next, later) and a **roll-up map**: where each lasting part goes (overview, feature page or shared page). As each phase merges, its part moves into the product definition, and the design spec becomes a frozen snapshot like any other.
 
 **Phases, not priorities.** With agents, building is cheap; the question is what you know enough to specify. Specify *now* fully; give *next* its intent and rough shape; give *later* one line or a ticket link. Detail for later phases is wasted (the first phase changes it) and invites the agent to build ahead. Cheap still isn't free: every feature is something users must understand and something to keep true.
 
@@ -87,7 +94,7 @@ One file per decision, `docs/decisions/NNNN-<slug>.md`, from [`0000-template.md`
 
 1. **Never rewritten.** A change is a new record that supersedes the old one, in whole or item by item ("Partly supersedes 0004, item 2"). Numbers are never reused.
 2. **Status-only edits are the agent's job at merge:** *Proposed → Accepted*, and *Superseded by NNNN* on the old record.
-3. **Alternatives considered is required,** with why each was rejected. It stops agents suggesting the rejected option again.
+3. **Alternatives considered is required,** with why each was rejected. It stops agents suggesting the rejected option again. It can link to the approaches section of the design spec rather than repeat it.
 4. **Only what's worth it:** record a decision when it's hard to reverse, affects other areas, or is likely to be questioned.
 5. **Parallel sessions** get their decision numbers allocated up front.
 
@@ -97,23 +104,23 @@ Decisions discussed in a design (a comparison table, say) become records at merg
 
 > **Any agentic coding tool must:**
 >
-> 1. **Read first:** start from the product definition and the relevant decisions. The plan (or a small change's PR) opens with a **Read first:** line.
+> 1. **Read first:** start from the product definition and the relevant decisions, and don't ask what they already answer. The design spec or plan (or a small change's PR) opens with a **Read first:** line.
 > 2. **Respect the intent:** flag any conflict with goals, non-goals, anti-goals or decisions rather than quietly resolving it.
-> 3. **Update the product definition** as part of the change, alongside code and tests, ready for the merge gate.
+> 3. **Update the product definition** in the same PR with whatever the change settled that the next agent will need, ready for the merge gate.
 
 Where a design spec and the product definition disagree, the product definition wins. Each design spec opens with a snapshot line ("Design only, not built yet", or "Snapshot as built in PR #N; current truth is the product definition") and gets an **As built** note at close.
 
 Most choices during a build aren't conflicts. Sort each into one of three kinds:
 
 1. **Product choice** (anything users would notice): make it sensibly, write it into the product definition, and list it under the PR's `## Assumptions` for the owner to review at merge.
-2. **Question for the owner** (numbered, with a recommendation): only when the options depend on what the owner wants, or would go against a decision. Never work around a decision: recommend following or superseding it.
+2. **Question for the owner:** only when the options depend on what the owner wants, or would go against a decision. Never work around a decision: recommend following or superseding it.
 3. **Technical choice** (invisible to users): decide, and note it in the As built note or the code.
 
 Unattended, the agent takes the option closest to what the owner said, lists it under `## Assumptions`, and keeps going.
 
 ## 7. The merge gate and closing a ticket
 
-Every change passes the merge, so the check lives there. The [PR template](../kit/.github/pull_request_template.md) asks:
+Every change passes the merge, so the check lives there. Changes land through a PR, never a local merge, even where a tool offers one. The [PR template](../kit/.github/pull_request_template.md) asks:
 
 * Product definition updated, **or** explicitly noted: no change needed
 * New product decision recorded, **or** none made

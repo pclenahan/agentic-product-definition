@@ -42,7 +42,7 @@ Never overwrite an existing file without showing the owner the difference.
 | `{{ACCEPTANCE_RULE}}` | On: "A ticket that changes anything users see needs a Done-when item 'seen working by {{OWNER_NAME}} {{where}}'. Releasing is separate from closing." Off: "No acceptance gate; tickets close after the closing check." |
 | `{{MERGE_NOTE}}` | Solo: "; Claude never merges". Tiered: " that makes a significant product decision; agents may approve routine updates" |
 
-Remove the kit's instruction comments; keep the italic hints for whoever fills the pages in. If the Action was chosen, tell the owner how to make `merge-gate` a required check.
+Remove the kit's instruction comments; keep the italic hints for whoever fills the pages in. Ask the owner for any working preferences for the *Working with* section (e.g. "number options so I can reply by number"); if none, delete the section. If the Action was chosen, tell the owner how to make `merge-gate` a required check.
 
 ## 4. Commit
 
