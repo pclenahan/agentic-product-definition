@@ -47,7 +47,7 @@ Never overwrite an existing file without showing the owner the difference.
 | `{{OWNER_PREFERENCES}}` | Setting 8, one per line; if none, delete the *Working with* section |
 | `{{HOOK_NOTE}}` | " (enforced by a hook)" if the hook was chosen; otherwise empty |
 | `{{ACCEPTANCE_RULE}}` | On: "A ticket that changes anything users see needs a Done-when item 'seen working by {{OWNER_NAME}} {{where}}'. Releasing is separate from closing." Off: "No acceptance gate; tickets close after the closing check." |
-| `{{MERGE_NOTE}}` | Solo: "; Claude never merges". Approve in chat: ", by approving it in chat; Claude then merges it, and never merges without that approval". Tiered: " that makes a significant product decision; agents may approve routine updates" |
+| `{{MERGE_RULE}}` | Setting 7. Owner merges: "{{OWNER_NAME}} merges every PR; Claude never merges." Approve in chat: "{{OWNER_NAME}} approves every PR in chat; Claude then merges it, and never merges without that approval." Tiered: "{{OWNER_NAME}} merges every PR that makes a significant product decision; agents may approve routine updates." |
 
 **Toolset:** follow its recipe in `docs/with-other-tools.md`. Check whether each recommended skill is already available (installed, or synced from the person's claude.ai account) and do nothing if so; otherwise offer the recipe's install commands and let the person choose the scope (never project scope unless they ask). If the project already has `openspec/`, `.kiro/` or `.specify/`, say so and propose that page's reduced setup instead of the full kit.
 

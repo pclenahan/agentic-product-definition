@@ -37,7 +37,7 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 1. **Through a PR, never a local merge:** the PR template holds the merge gate.
 2. **Tickets:** a one-line goal, what was agreed with {{OWNER_NAME}}, a *Done when* list, links to product definition sections and decisions. PRs say "Part of #N", never "Closes". Tickets close by hand after the closing check (`.claude/skills/ticket-hygiene/SKILL.md`){{HOOK_NOTE}}.
 3. **Acceptance:** {{ACCEPTANCE_RULE}}
-4. {{OWNER_NAME}} merges every PR{{MERGE_NOTE}}.
+4. {{MERGE_RULE}}
 
 ## Working with {{OWNER_NAME}}
 
