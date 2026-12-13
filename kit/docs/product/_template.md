@@ -14,7 +14,7 @@ Part of the [product definition](../overview.md). **Built** / **Partly built** (
 
 ## Rules
 
-*One rule per line: what users can do and what happens. Add a short why when it isn't obvious. Fixed unless marked **Open** (the builder chooses within the limits given) or **Suggested** (a starting point). Cite decisions by number.*
+*One rule per line: what users can do and what happens. Add a short why (the user or business motivation, not the technical reason) when it isn't obvious. Fixed unless marked **Open** (the builder chooses within the limits given) or **Suggested** (a starting point). Cite decisions by number.*
 
 1. *Rule.* *Why: …*
 

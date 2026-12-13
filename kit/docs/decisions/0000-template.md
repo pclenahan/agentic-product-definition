@@ -8,7 +8,7 @@
 
 ## Context
 
-{{The situation, with facts, and the decider's own words where possible.}}
+{{The situation, with facts, and the decider's own words where possible. Include any technical limit that forced this choice.}}
 
 ## Decision
 
