@@ -20,7 +20,7 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 2. **Respect the intent:** flag conflicts with goals, non-goals, anti-goals or decisions. Never work around a decision: recommend following or superseding it.
 3. **Update the product definition** in the same PR with whatever the change settled that the next agent will need. The rest stays in the design spec.
 
-**Litmus test:** a product decision someone should approve goes in the product definition; an implementation choice stays in the code. UI: intent and flows only. **Don't change what people see without saying so in the PR.**
+**Litmus test:** would a user, a tester or {{OWNER_NAME}} notice if it changed? Then it's a product decision: it goes in the product definition. If only an engineer would, it stays in the design spec or the code. UI: intent and flows only. **Don't change what people see without saying so in the PR.**
 
 **Before designing a feature,** make sure these are settled, in the product definition or in the conversation: how deep it goes; what's now, next and later; scale; what happens to existing users and data; how success is measured; sensitive data.
 
