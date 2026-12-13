@@ -25,13 +25,14 @@ One agreed, current **product definition**, shared by every agent and every pers
 * **A contract for your coding tool:** read the product definition first, respect its intent (flag conflicts rather than resolving them quietly), and update it as part of every change.
 * **A merge gate:** every PR either updates the product definition or explicitly notes that no change was needed. Enforced, not left to discipline.
 
-It works alongside your agentic coding tool and skills (Superpowers, a grilling skill, Spec Kit, Kiro…) and says nothing about how they discuss, design or build a change. It gives them a place to read before a change, so they don't ask again what's already settled, and a place to write back what the next agent will need. It works well with [Superpowers](https://github.com/obra/superpowers) plus [grill-me](https://github.com/mattpocock/skills), but any equivalents will do. **It's not about planning; it's about context for execution:** planning decides what to build, and this makes sure every change gets built true to the product's intent.
+It works alongside your agentic coding tool and says nothing about how it discusses, designs or builds a change. Most tools write specs per change, and some keep a living behaviour spec, but none hold product-wide intent (goals, non-goals, anti-goals, users, product decisions) or enforce keeping it current. That's what this adds: a place to read before a change, so agents don't ask again what's already settled, and a place to write back what the next agent will need. See [Using it with other tools](docs/with-other-tools.md) for Superpowers, grill-me, gstack, OpenSpec, Kiro and Spec Kit. **It's not about planning; it's about context for execution:** planning decides what to build, and this makes sure every change gets built true to the product's intent.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
 | [`docs/guide.md`](docs/guide.md) | The guide: the three types of document, sizing the process to the change, writing the product definition, decisions, the contract and the merge gate |
+| [`docs/with-other-tools.md`](docs/with-other-tools.md) | How it fits with Superpowers, grill-me, gstack, OpenSpec, Kiro and Spec Kit, with setup recipes |
 | [`docs/Agentic-Product-Definition.pdf`](docs/Agentic-Product-Definition.pdf) | The slides, for presenting the idea |
 | [`kit/`](kit) | Copy-ready files, laid out as they'd sit in a project |
 | [`prompts/`](prompts) | Kickoff, feature and catch-up prompts |

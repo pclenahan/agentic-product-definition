@@ -19,14 +19,14 @@ Agents build fast, but the product's intent usually lives in a few heads and in 
 
 **It's not about planning; it's about context for execution.** Planning decides what to build next. This gives every agent building a change the product context it needs to build it right.
 
-**It works alongside your coding tool, not instead of it.** Tools like Superpowers, a grilling skill, Spec Kit or Kiro handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. It adds only the memory between changes:
+**It works alongside your coding tool, not instead of it.** Tools like Superpowers, gstack or Spec Kit handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. Most write specs per change, and some keep a living behaviour spec, but none hold product-wide intent or enforce keeping it current. It adds only the memory between changes:
 
 1. **Before a change,** the tool reads the product definition and decisions. Every answer already there is a question it doesn't ask again: who it's for, the goals, non-goals and anti-goals, the constraints, the words, what was decided and rejected. Over time, discussions get shorter and focus on what's new.
 2. **After a change,** whatever it settled that the next agent will need goes back into the product definition, and new decisions into decision records. Everything else stays in the tool's design spec, frozen.
 
 Read, flag conflicts, write back, and pass the merge gate: that's the whole interface, so any tool can be swapped in.
 
-**What works well in practice:** [Superpowers](https://github.com/obra/superpowers) for designing, planning and building each change, plus [grill-me](https://github.com/mattpocock/skills) from Matt Pocock's skills for stress-testing the intent of a feature or bigger. Use your own equivalents if you prefer; nothing in the kit depends on them.
+Superpowers plus grill-me works well; [Using it with other tools](with-other-tools.md) has setup recipes for those, gstack, OpenSpec, Kiro and Spec Kit.
 
 **Keep it small.** Agents read the product definition before every change, and people review it in every PR. Every line costs reading time, upkeep and attention, so the test for any line is: *would an agent or a reviewer do something different without it?*
 
@@ -148,5 +148,6 @@ Code PRs also carry `## Assumptions`, `## Docs`, `## Follow-ups` and a **Visible
 **Adapting:**
 
 * **Teams:** name an owner for each page; use the GitHub Action and tiered approval.
+* **Existing tools** (OpenSpec, Kiro, Spec Kit): see [Using it with other tools](with-other-tools.md).
 * **Several repos:** the overview and cross-cutting decisions in one place; feature pages beside their code.
 * **Cold read,** once per milestone: a fresh agent reads only the product definition, decisions and status, and lists contradictions and stale lines.
