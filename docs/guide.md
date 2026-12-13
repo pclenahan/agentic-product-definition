@@ -19,22 +19,22 @@ Agents build fast, but the product's intent usually lives in a few heads and in 
 
 **It's not about planning; it's about context for execution.** Planning decides what to build next. This gives every agent building a change the product context it needs to build it right.
 
-**It works alongside your coding tool, not instead of it.** Tools like Superpowers, gstack or Spec Kit handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. Most write specs per change, and some keep a living behaviour spec, but none hold product-wide intent or enforce keeping it current. It adds only the memory between changes:
+**It works alongside your coding tool, not instead of it.** Tools like Superpowers, gstack or Spec Kit handle one change well: the discussion, the design, the plan, the build and its review. This process says nothing about how they do that. Most write specs per change, and some keep a living behaviour spec, but none hold product-wide intent or enforce keeping it current. This process adds only the memory between changes:
 
-1. **Before a change,** the tool reads the product definition and decisions. Every answer already there is a question it doesn't ask again: who it's for, the goals, non-goals and anti-goals, the constraints, the words, what was decided and rejected. Over time, discussions get shorter and focus on what's new.
-2. **After a change,** whatever it settled that the next agent will need goes back into the product definition, and new decisions into decision records. Everything else stays in the tool's design spec, frozen.
+1. **Before a change,** the tool reads the product definition and decisions. Every answer already there is a question the coding tool doesn't ask again: who it's for, the goals, non-goals and anti-goals, the constraints, the words, what was decided and rejected. Over time, discussions get shorter and focus on what's new.
+2. **After a change,** whatever the coding tool settled and built that the next agent will need goes back into the product definition, and new decisions into decision records. Everything else stays in the tool's design spec, frozen.
 
 Read, flag conflicts, write back, and pass the merge gate: that's the whole interface, so any tool can be swapped in.
 
 Superpowers plus grill-me works well; [Using it with other tools](with-other-tools.md) has setup recipes for those, gstack, OpenSpec, Kiro and Spec Kit.
 
-**Keep it small.** Agents read the product definition before every change, and people review it in every PR. Every line costs reading time, upkeep and attention, so the test for any line is: *would an agent or a reviewer do something different without it?*
+**Keep it small.** Agents read the product definition before every change, and people review it, or parts of it, in every PR. Every line costs reading time, upkeep and attention, so the test for any line is: *would an agent or a reviewer do something different without it?*
 
 ## 2. Three types of document
 
 | Type | Files | Job | Lifespan |
 |---|---|---|---|
-| **Product definition** | `docs/product/`: an overview, plus feature and shared pages as needed | What's true now: who it's for, what they need, what it does | Living: updated in the same PR as any change to it |
+| **Product definition** | `docs/product/`: an overview, plus feature and shared pages as needed | What's true now: who it's for, what they need, what it does | Living: updated in the same PR as any code change that affects it |
 | **Product decisions** | `docs/decisions/`: one file per decision | Why, and what was rejected | Permanent: only the status changes |
 | **Design specs and plans** | Your coding tool's folder: one set per change | How a change was built, including its UI detail | Frozen once built, apart from an *As built* note |
 
