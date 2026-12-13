@@ -7,6 +7,10 @@ description: Use when setting up a new project with the Agentic Product Definiti
 
 Copies the kit from this repository (`kit/`) into a target project, fills in its settings, and runs the kickoff. Read `docs/guide.md` first: it's short.
 
+## 0. Make sure there's a repo
+
+If the project folder isn't a git repository with a GitHub remote, offer to create one (private by default) and do every git and GitHub step yourself. Many owners don't use git or GitHub directly: walk them through only what they must do themselves, such as signing in to GitHub.
+
 ## 1. Ask the settings (numbered, one message, a recommendation for each)
 
 1. **Product name** and a one-line description.
@@ -15,7 +19,7 @@ Copies the kit from this repository (`kit/`) into a target project, fills in its
 4. **Design specs folder:** where the coding tool saves design specs and plans. Default: `docs/superpowers/`; for gstack or another tool, ask where it saves them.
 5. **Enforcement:** local Claude Code hook (recommended solo), GitHub Action (recommended for teams), or both.
 6. **Acceptance gate:** must a ticket be "seen working by the owner" before it closes? If yes, where.
-7. **Approval:** owner merges every PR (recommended solo), or tiered: agents approve routine updates, a human approves significant product decisions.
+7. **Approval:** owner merges every PR on GitHub (recommended solo); owner approves each PR in chat, then Claude merges it (recommended if the owner doesn't use GitHub); or tiered: agents approve routine updates, a human approves significant product decisions.
 8. **Working preferences** (optional): anything the owner wants every agent to do, e.g. "number options so I can reply by number".
 
 ## 2. Copy the kit
@@ -43,7 +47,7 @@ Never overwrite an existing file without showing the owner the difference.
 | `{{OWNER_PREFERENCES}}` | Setting 8, one per line; if none, delete the *Working with* section |
 | `{{HOOK_NOTE}}` | " (enforced by a hook)" if the hook was chosen; otherwise empty |
 | `{{ACCEPTANCE_RULE}}` | On: "A ticket that changes anything users see needs a Done-when item 'seen working by {{OWNER_NAME}} {{where}}'. Releasing is separate from closing." Off: "No acceptance gate; tickets close after the closing check." |
-| `{{MERGE_NOTE}}` | Solo: "; Claude never merges". Tiered: " that makes a significant product decision; agents may approve routine updates" |
+| `{{MERGE_NOTE}}` | Solo: "; Claude never merges". Approve in chat: ", by approving it in chat; Claude then merges it, and never merges without that approval". Tiered: " that makes a significant product decision; agents may approve routine updates" |
 
 **Toolset:** follow its recipe in `docs/with-other-tools.md`. Check whether each recommended skill is already available (installed, or synced from the person's claude.ai account) and do nothing if so; otherwise offer the recipe's install commands and let the person choose the scope (never project scope unless they ask). If the project already has `openspec/`, `.kiro/` or `.specify/`, say so and propose that page's reduced setup instead of the full kit.
 

@@ -150,7 +150,7 @@ Code PRs also carry `## Assumptions`, `## Docs`, `## Follow-ups` and a **Visible
 
 ## 8. Starting, and adapting
 
-**A new product.** Set up the repo from the kit (by hand, or with the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md)), then run the [kickoff](../prompts/kickoff.md): your brainstorming or grilling skill questions you, and the result is the overview and any decisions, before any design or code. Then the normal flow takes over.
+**A new product.** Set up the repo from the kit. The quickest way is the one-paste prompt in the [README](../README.md#using-it), which runs the [setup skill](../.claude/skills/agentic-product-definition/SKILL.md) and creates the GitHub repo for you. Then run the [kickoff](../prompts/kickoff.md): your brainstorming or grilling skill questions you, and the result is the overview and any decisions, before any design or code. Then the normal flow takes over.
 
 **An existing product.** [`prompts/catch-up.md`](../prompts/catch-up.md) writes the product definition after the fact, tagging each statement *confirmed*, *observed* or *inferred*, and turning doubt into open questions.
 

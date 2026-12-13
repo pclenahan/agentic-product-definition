@@ -58,7 +58,17 @@ It's deliberately small: agents read it before every change and people review it
 
 **Take what's useful.** Every file stands alone: copy the templates, or just the PR template, or just the decision format.
 
-**Or set up a whole project** with Claude Code: in your project, ask Claude to set it up from this repo, for example *"Set up the Agentic Product Definition process from github.com/pclenahan/agentic-product-definition"*. The skill asks a few settings (your toolset, enforcement, acceptance gate, who approves), copies the kit, and runs the kickoff, which writes the product's overview before any design.
+**Or start a new project with it.** Open Claude Code in an empty folder and paste this. You don't need to know git or GitHub:
+
+> I'm starting a new project: {{a paragraph on what it is}}.
+>
+> Set it up with the Agentic Product Definition process from https://github.com/pclenahan/agentic-product-definition: clone that repo into a temporary folder and follow its setup skill (`.claude/skills/agentic-product-definition/SKILL.md`).
+>
+> I don't use GitHub directly. Create a private GitHub repo for this project and handle every git and GitHub step yourself. Walk me through anything only I can do, such as signing in.
+>
+> Then run the kickoff.
+
+The skill asks a few settings (your toolset, enforcement, acceptance gate, who approves), copies the kit, and runs the kickoff, which writes the product's overview before any design. If you don't use GitHub, choose "I approve in chat, then Claude merges" when it asks who approves. For an existing project, the same prompt works without the first and third paragraphs.
 
 **For an existing product,** start with [`prompts/catch-up.md`](prompts/catch-up.md).
 
