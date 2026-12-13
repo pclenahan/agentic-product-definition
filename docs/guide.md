@@ -53,7 +53,19 @@ It also works with whatever agentic coding tool a team prefers (Superpowers, gst
 
 **The litmus test:** if changing something would be a product decision someone should approve, it belongs in the product definition. If it's an implementation choice, leave it to the code.
 
-*UI detail* follows the same test. "Unchecked items stay at the top of the list" is a product decision: users notice it, and someone should approve it. "The list uses a virtualised scroll view" is an implementation choice. For a visual product, a fair amount of UI detail will pass the test, and that's fine.
+### The UI: intent and flows, not detail
+
+Describing every detail of a UI is impossible, and would be out of date by the next commit. So UI information is split by grain, and each thing is said once:
+
+| Where | What it holds | Larder example |
+|---|---|---|
+| **Product definition** | The UI intent (a few principles and anti-goals per area) and **high-level flows**: the steps users take and what happens, in *Key journeys* and *How it's used*. Never screens, layouts or controls. | "Shopping mode is calm and glanceable." "Add an item at home → it appears on the shopper's phone → ticked off in the shop." |
+| **Style guide** (a shared page) | The shared system: palette, type, tone, motion. | "Ticked items fade; nothing flashes." |
+| **Design spec** | Each feature's UI detail: mockups, layouts, states, plus the *As built* note at close. The detail lives here, once. | The shopping mode mockups. |
+| **Code and assets** | The exact values. The current look is treated as approved by default. | Sizes, colours, timings. |
+| **PR and closing check** | A short summary of each visible change, linking to the design spec. No repeated detail. | "Ticked items now fade instead of moving to the bottom (design spec, As built)." |
+
+**The rule for agents:** don't change what people see without saying so in the PR. A visible change is a product choice: it's summarised in the PR and approved at merge, even when it seems minor.
 
 **Built versus not built.** Main sections describe only what's built. Unbuilt intent goes in a *Later* section, or is marked **not built yet** where it appears. A product definition that mixes history, plans and current state stops being trustworthy.
 
@@ -81,7 +93,7 @@ Three kinds of document, three jobs:
 |---|---|---|
 | **Product definition** | What's true now | Living: updated with every change that alters it |
 | **Product decisions** | Why | Permanent: only the status changes |
-| **Design specs and plans** | How we got here | Frozen once built, with an *As built* note |
+| **Design specs and plans** | How we got here, including each feature's UI detail | Frozen once built, with an *As built* note |
 
 Plus **status.md**, a one-screen snapshot of the moment, rewritten at the end of every session and read first at the start of the next.
 
@@ -149,7 +161,7 @@ One page per feature area, in the same order every time so agents know where to 
 
 ### Shared pages
 
-For anything several areas rely on: authentication, the data model as users see it, privacy, branding and style, AI behaviour, logging. Template: [`kit/docs/product/shared/_template.md`](../kit/docs/product/shared/_template.md). Each opens with its intent, then what it provides, which areas use it, the rules others must follow, and the relevant decisions.
+For anything several areas rely on: the style guide (palette, type, tone, motion), authentication, the data model as users see it, privacy, AI behaviour, logging. Template: [`kit/docs/product/shared/_template.md`](../kit/docs/product/shared/_template.md). Each opens with its intent, then what it provides, which areas use it, the rules others must follow, and the relevant decisions.
 
 ## 6. Product decisions
 
@@ -213,7 +225,7 @@ The merge is the one point every change passes, ticket or no ticket, so the chec
 * [ ] Product definition cites any new or superseded decision numbers
 * [ ] Linked ticket (if none, flag it: that's a signal)
 
-Code PRs carry `## Assumptions`, `## Docs` and `## Follow-ups` sections. Docs-only PRs need only `## Follow-ups`. The kit's [PR template](../kit/.github/pull_request_template.md) has all of this.
+Code PRs carry `## Assumptions`, `## Docs` and `## Follow-ups` sections, and summarise any visible change in a line, linking to the design spec rather than repeating its detail. Docs-only PRs need only `## Follow-ups`. The kit's [PR template](../kit/.github/pull_request_template.md) has all of this.
 
 **Enforced, not a convention.** Two options in the kit:
 
@@ -226,7 +238,7 @@ Code PRs carry `## Assumptions`, `## Docs` and `## Follow-ups` sections. Docs-on
 
 * PRs say **"Part of #N"**, never "Closes #N". A ticket usually spans several PRs, and auto-close shuts tickets before they're accepted. Use **"Spec for #N"** for a PR that only writes a ticket's design, and **"Prepares #N"** for groundwork.
 * Each ticket is self-contained: a one-line goal, a *Done when* checklist, and links to the product definition sections and decisions it touches.
-* **A ticket closes after the closing check:** every *Done when* item verified, all its PRs merged, the product definition current, the design spec's As built note written, decisions recorded, and leftovers ticketed. The agent does the check and recommends. The owner says yes. The agent closes.
+* **A ticket closes after the closing check:** every *Done when* item verified, all its PRs merged, the product definition current, the design spec's As built note written, visible changes summarised (one line each, linking to the As built note), decisions recorded, and leftovers ticketed. The agent does the check and recommends. The owner says yes. The agent closes.
 * **Optional acceptance gate:** for products where it matters, add "seen working by the owner in the test environment" as a *Done when* item of its own. Releasing stays separate from closing.
 
 ### End of session
@@ -260,6 +272,7 @@ For any product definition page:
 * [ ] Opens with intent, including non-goals
 * [ ] Written from the user's side; no description of the code
 * [ ] Passes the litmus test: product decisions only, no implementation detail
+* [ ] UI covered as intent and high-level flows only; detail left to the design spec
 * [ ] Every statement true of the product today; unbuilt work clearly marked
 * [ ] Rules and acceptance criteria are testable
 * [ ] Non-functional requirements have numbers

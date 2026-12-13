@@ -2,7 +2,7 @@
 
 Part of the [product definition](../overview.md): something several feature areas rely on.
 
-<!-- Copy this file to shared/<component>.md. Typical shared pages: auth and roles, data as users see it, privacy, style and branding, AI behaviour, logging. -->
+<!-- Copy this file to shared/<component>.md. Typical shared pages: style guide (palette, type, tone, motion), auth and roles, data as users see it, privacy, AI behaviour, logging. -->
 
 ## Intent
 

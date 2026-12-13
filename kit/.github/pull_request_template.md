@@ -6,6 +6,8 @@ Part of #
 
 <!-- What and why. Tests run. Anything for the owner to check, and how to try it. -->
 
+**Visible changes:** <!-- one line each, linking to the design spec; or "None". Never change what people see without listing it here. -->
+
 ## Merge gate
 
 - [ ] Product definition updated, **or** explicitly noted: no change needed

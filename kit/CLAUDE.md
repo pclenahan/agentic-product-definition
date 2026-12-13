@@ -21,7 +21,7 @@ Every change, whatever tool or workflow builds it:
 2. **Respect the intent:** flag any conflict with goals, non-goals, anti-goals or existing decisions, rather than quietly resolving it. Never work around a decision: raise it, recommending "follow it" or "supersede it".
 3. **Update the product definition:** as part of the change, alongside code and tests, revise it and record new product decisions, ready for the merge gate.
 
-**Litmus test:** if changing something would be a product decision someone should approve, it belongs in the product definition. If it's an implementation choice, it stays in the code. No description of the code; UI detail only where it's a product decision.
+**Litmus test:** if changing something would be a product decision someone should approve, it belongs in the product definition. If it's an implementation choice, it stays in the code. No description of the code. For the UI, the product definition holds intent and high-level flows; detail lives in the design spec; exact values in the code. **Don't change what people see without saying so in the PR.**
 
 **Choices during a build:** product choice → write it into the product definition and list it under the PR's `## Assumptions`; can't choose sensibly, or it contradicts a decision → a numbered question with a recommendation; technical choice → the design spec's As built note or the code. Details: `.claude/skills/ticket-hygiene/SKILL.md`.
 

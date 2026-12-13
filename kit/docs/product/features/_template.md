@@ -12,7 +12,7 @@ Part of the [product definition](../overview.md): the detail behind its *{{Featu
 
 ## Behaviour
 
-*What the user can do and what happens: rules, states, edge cases, errors. Product decisions only: apply the litmus test.*
+*What the user can do and what happens: rules, states, edge cases, errors. Product decisions only: apply the litmus test. Flows, not screens: no layouts or controls (those belong in the design spec).*
 
 1. *…*
 
@@ -38,4 +38,4 @@ Part of the [product definition](../overview.md): the detail behind its *{{Featu
 
 ## Checked
 
-*Optional: dated acceptance or measured results, e.g. "Seen working by the owner on the test device, 3 March."*
+*Optional: dated acceptance or measured results, as pointers rather than detail, e.g. "Seen working by the owner on the test device, 3 March: closing check on #12." UI detail lives in the design spec, not here.*

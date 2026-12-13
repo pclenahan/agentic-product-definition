@@ -24,13 +24,13 @@ Before brainstorming or planning, read the product definition sections and decis
 
 1. **Product choice** (anything users would notice, or that changes how the product is run): make it sensibly, write it into the product definition in the same PR, and list it under `## Assumptions`. The owner reviews at merge.
 2. **Question for the owner** (numbered, with a recommendation) only when the options really depend on what the owner wants, or when a choice would go against an existing decision. **Never quietly work around a decision:** raise it, recommending "follow it" or "supersede it with a new record".
-3. **Technical choice** (invisible to users): decide; record it in the design spec's As built note or the code, not the product definition. Add a decision record only if it constrains the product.
+3. **Technical choice** (invisible to users; a visible change is never a technical choice): decide; record it in the design spec's As built note or the code, not the product definition. Add a decision record only if it constrains the product.
 
 Unattended runs: take the option closest to what the owner said, record it under `## Assumptions`, and keep going.
 
 ## 4. PR descriptions
 
-Start with "Part of #N" (never Closes/Fixes/Resolves), each ticket on its own line. A PR that only writes a ticket's design or plan says "Spec for #N"; one that only prepares the ground says "Prepares #N"; a status-only update says "Records #N". When the design **is** the ticket's goal, its PR is "Part of #N". Keep the usual content (what changed and why, tests, your calls for the owner to check, how to try it). Then:
+Start with "Part of #N" (never Closes/Fixes/Resolves), each ticket on its own line. A PR that only writes a ticket's design or plan says "Spec for #N"; one that only prepares the ground says "Prepares #N"; a status-only update says "Records #N". When the design **is** the ticket's goal, its PR is "Part of #N". Keep the usual content (what changed and why, tests, your calls for the owner to check, how to try it). **Visible changes:** summarise each in a line, linking to the design spec; don't repeat its detail. Never change what people see without listing it. Then:
 
 1. **Code PRs** (any changed file outside `docs/` that isn't Markdown), each section with content:
    1. `## Assumptions`: each product choice, with the product definition section that now says it; or `None`.
@@ -54,7 +54,7 @@ Every close goes through one door: you do the check and recommend → the owner 
 1. **Done when:** verify each item against code, tests or the running product, then tick it. Anything not done → move it to another ticket and tick it with "→ moved to #N". An item the plan changed is reworded to what was done, never ticked on its old wording.
 2. **Acceptance** (if the project uses the gate; see CLAUDE.md): a *Done when* item of its own, never skipped.
 3. **Product definition:** the sections describing this say what was built.
-4. **Design spec:** an **As built (PR #N, date)** note listing where the build differs, and the snapshot line.
+4. **Design spec:** an **As built (PR #N, date)** note listing where the build differs (including UI detail), and the snapshot line.
 5. **Product decisions:** new records if needed; statuses updated (Accepted, Superseded by).
 6. **Status:** `docs/status.md` updated if affected.
 7. **Post the closing comment** on the issue, each box ticked once confirmed. Leave a box unticked, with a line saying what's missing, if it isn't done.
@@ -67,6 +67,7 @@ Every close goes through one door: you do the check and recommend → the owner 
    - [x] **Assumptions approved** at merge: one line each with its PR, or "None made"
    - [x] **Product definition checked and current:** links to the sections that describe this
    - [x] **Design spec finished:** As built note and snapshot line in place, or "No design spec"
+   - [x] **Visible changes summarised:** one line each, linking to the design spec's As built note; or "None"
    - [x] **Product decisions added or not needed:** links, or "None needed because …"
    - [x] **Leftovers and follow-ups ticketed:** each → #N, or "None"
    ```
