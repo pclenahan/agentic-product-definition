@@ -1,0 +1,70 @@
+# Agentic Product Definition
+
+A lightweight process, and a copy-ready kit, for keeping a product's intent written down, current and shared, when most of the code is written by AI agents.
+
+> Agents are fast. Shared, agreed intent is what stops fast work turning into drift.
+
+## The problem
+
+We're building faster than ever, but the product's intent isn't written down. It lives in a few people's heads and in scattered agent memory that no one can read or review. So:
+
+1. **Decisions get quietly reversed:** nothing records why something was done, so a later session undoes it with a sensible-looking change.
+2. **Silent assumptions:** agents fill gaps with plausible guesses that may not match what users need.
+3. **Behaviour drifts:** different sessions and tools each work from their own partial memory.
+4. **Every session starts without product knowledge:** the code shows what was built, but not the decisions behind it or the non-goals.
+
+Historically, product knowledge lived in a product manager's head. Writing it all down wasn't practical, and nobody would have read it. Agents change both: they need it written down, and they can read it and keep it current.
+
+## The idea
+
+One agreed, current **product definition**, shared by every agent and every person:
+
+* **Product definition** (`docs/product/`): requirements and a high-level functional spec: who the product is for, what they need, what it does today, and its goals, non-goals and anti-goals. Not code, not engineering design.
+* **Product decisions** (`docs/decisions/`): one small file per decision, with the alternatives rejected. The why.
+* **Design specs and plans:** whatever your agentic coding tool produces for each change. Snapshots, frozen once built.
+* **A contract for your coding tool:** read the product definition first, respect its intent (flag conflicts rather than resolving them quietly), and update it as part of every change.
+* **A merge gate:** every PR either updates the product definition or explicitly notes that no change was needed. Enforced, not left to discipline.
+
+It doesn't replace your agentic coding tool (Superpowers, gstack, Spec Kit, Kiro…): those handle each change well. Nothing in them manages the product memory across changes. That's the gap this fills. Nor is it product planning: planning decides what to build; this makes sure every change gets built true to the product's intent.
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| [`docs/guide.md`](docs/guide.md) | The full guide: what goes in the product definition, how decisions work, the contract, the merge gate, starting a new product |
+| [`docs/deck.pdf`](docs/deck.pdf) | The slides, for presenting the idea |
+| [`kit/`](kit) | Copy-ready files, laid out as they'd sit in a project |
+| [`prompts/`](prompts) | Kickoff, feature and catch-up prompts |
+| [`.claude/skills/agentic-product-definition/`](.claude/skills/agentic-product-definition/SKILL.md) | A Claude Code skill that sets up a project from the kit and runs the kickoff |
+
+### The kit
+
+| File | Purpose |
+|---|---|
+| `CLAUDE.md` | Agent rules: where the truth lives, the contract, standing rules, working with the owner |
+| `docs/product/overview.md` | Product definition template |
+| `docs/product/features/_template.md`, `shared/_template.md` | Feature and shared page templates |
+| `docs/decisions/README.md`, `0000-template.md` | Decision index and record template |
+| `docs/status.md` | The "now" page, rewritten every session |
+| `docs/requirements-brief.md` | Input to the kickoff |
+| `.claude/skills/ticket-hygiene/SKILL.md` | Detailed rules: reading first, choices during a build, PR sections, closing check, end-of-session sweep |
+| `.claude/hooks/ticket_hygiene.py`, `.claude/settings.json` | Optional local hook that enforces the PR sections and closing check |
+| `.github/pull_request_template.md` | PR template with the merge gate |
+| `.github/workflows/merge-gate.yml` | Optional GitHub Action enforcing the merge gate, for teams |
+
+## Using it
+
+**Take what's useful.** Every file stands alone: copy the templates, or just the PR template, or just the decision format.
+
+**Or set up a whole project** with Claude Code: in your project, ask Claude to set it up from this repo, for example *"Set up the Agentic Product Definition process from github.com/pclenahan/agentic-product-definition"*. The skill asks a few settings (enforcement, acceptance gate, who approves), copies the kit, and walks you through the kickoff: requirements brief → product definition → stress-test → walking skeleton.
+
+**For an existing product,** start with [`prompts/catch-up.md`](prompts/catch-up.md).
+
+## Related work
+
+* [Agentics Beyond Code](https://github.com/chrizbo/agentics-beyond-code) by Chris Butler: agentic workflows for product, ops and compliance roles. It covers the planning side that this process deliberately leaves out of scope, and shares several patterns (living documents, decision records, agents draft and people decide).
+* [Architecture decision records](https://adr.github.io/): the pattern behind product decisions.
+
+## Status
+
+An early version, extracted from a real project and generalised. The examples use a made-up app, *Larder*. Suggestions and issues welcome.
