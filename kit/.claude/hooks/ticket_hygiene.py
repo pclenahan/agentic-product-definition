@@ -36,7 +36,7 @@ MSG_CLOSE = "Do the ticket-hygiene closing check first." + SKILL
 MSG_AUTOCLOSE = "Use 'Part of #N'; tickets are closed by hand after the closing check." + SKILL
 SECTION_HELP = {
     "Assumptions": "Assumptions: each product choice and the product definition section that now says it, or 'None'",
-    "Docs": "Docs: what changed in the product definition, product decisions, design specs and status, or 'None needed because …'",
+    "Docs": "Docs: one line each for the product definition, decisions and design spec, with a reason for every 'no'",
     "Follow-ups": "Add a Follow-ups section (each item → #N or 'no ticket because …', or 'None')",
 }
 
@@ -173,8 +173,9 @@ def is_code_change(files):
 
 
 def has_section(body, name):
-    """True if the body has a `## name` heading with at least one non-blank line before the next heading."""
-    lines = body.split("\n")
+    """True if the body has a `## name` heading with at least one non-blank line before the next heading.
+    HTML comments (a template's hints) don't count as content."""
+    lines = re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL).split("\n")
     heading = re.compile(r"^\s*##\s+" + re.escape(name) + r"\s*$", re.IGNORECASE)
     for i, line in enumerate(lines):
         if heading.match(line):

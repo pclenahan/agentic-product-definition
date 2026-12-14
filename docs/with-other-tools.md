@@ -35,6 +35,7 @@ This process was developed and tested alongside these two tools on a real projec
 * **Design specs folder:** `docs/superpowers/`.
 * **Guard-rails:**
   * Superpowers' end-of-branch step offers a local merge. Always choose the pull request: that's where the merge gate is.
+  * Superpowers lists any deferred items in the PR. Put them under `## Follow-ups`, so each gets a ticket.
   * Use grill-me, not grill-with-docs. grill-with-docs keeps its own glossary and decision records, which would duplicate the overview's glossary and `docs/decisions/`.
 
 ## Recipe: gstack
@@ -45,8 +46,8 @@ This process was developed and tested alongside these two tools on a real projec
 * **Design specs folder:** wherever gstack saves its design docs. The setup skill asks.
 * **Guard-rails:**
   * **Release docs:** gstack's documentation update may edit the product definition. It must follow the kit's rules: describe what's true now, and never rewrite a decision record (only its status changes).
-  * **Style guide:** if gstack's design consultation writes a `DESIGN.md`, treat it as the style guide and link it from the overview, rather than keeping a second one in `docs/product/shared/`.
-  * **Landing:** changes land through a pull request that passes the merge gate, not by merging directly.
+  * **Style guide:** if gstack's design consultation writes a `DESIGN.md`, treat it as the style guide and link it from the overview, rather than keeping a second one as `docs/product/shared-style-guide.md`.
+  * **Landing:** changes land through a pull request that passes the merge gate, not by merging directly. If gstack writes the PR description, make sure it keeps the `## Assumptions`, `## Docs` and `## Follow-ups` sections.
 
 ## If you already use OpenSpec, Kiro or Spec Kit
 

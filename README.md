@@ -23,7 +23,7 @@ One agreed, current **product definition**, shared by every agent and every pers
 * **Product decisions** (`docs/decisions/`): significant product decisions and why they were made, one small file each, with the alternatives rejected.
 * **Design specs and plans:** whatever your agentic coding tool produces for each change. Snapshots, frozen once built.
 * **A contract for your coding tool:** read the product definition first, respect its intent (flag conflicts rather than resolving them quietly), and update it as part of every change.
-* **A merge gate:** every PR either updates the product definition or explicitly notes that no change was needed. Enforced, not left to discipline.
+* **A merge gate:** every PR says what it changed in the product definition and decisions, or why nothing needed to change. Enforced, not left to discipline.
 
 It works alongside your agentic coding tool and says nothing about how it discusses, designs or builds a change. Most tools write specs per change, and some keep a living behaviour spec, but none hold product-wide intent (goals, non-goals, anti-goals, users, product decisions) or enforce keeping it current. That's what this adds: a place to read before a change, so agents don't ask again what's already settled, and a place to write back what the next agent will need. See [Using it with other tools](docs/with-other-tools.md) for Superpowers, grill-me, gstack, OpenSpec, Kiro and Spec Kit. **It's not about planning; it's about context for execution:** planning decides what to build, and this makes sure every change gets built true to the product's intent.
 
@@ -44,12 +44,12 @@ It works alongside your agentic coding tool and says nothing about how it discus
 |---|---|
 | `CLAUDE.md` | Agent rules: where the truth lives, the contract, how a change lands |
 | `docs/product/overview.md` | The product definition's front page |
-| `docs/product/_subpage-template.md` | One template for the overview's subpages: feature pages and shared pages |
+| `docs/product/_subpage-template.md` | One template for the overview's subpages: `feature-<area>.md` and `shared-<topic>.md`, beside the overview |
 | `docs/decisions/README.md`, `0000-template.md` | Decision index and record template |
 | `docs/status.md` | The "now" page, rewritten every session |
 | `.claude/skills/ticket-hygiene/SKILL.md` | PR wording and sections, the closing check and the end-of-session sweep |
 | `.claude/hooks/ticket_hygiene.py`, `.claude/settings.json` | Local hook enforcing the PR sections and closing check (default for solo work) |
-| `.github/pull_request_template.md` | PR template with the merge gate |
+| `.github/pull_request_template.md` | PR template: a short account of the work, plus the merge gate sections |
 | `.github/workflows/merge-gate.yml` | GitHub Action enforcing the merge gate, for teams |
 
 It's deliberately small: agents read it before every change and people review it in every PR, so every line has to earn its place.

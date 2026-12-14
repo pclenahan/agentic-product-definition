@@ -18,7 +18,7 @@ jobs:
         with:
           script: |
             const pr = context.payload.pull_request;
-            const body = pr.body || "";
+            const body = (pr.body || "").replace(/<!--[\s\S]*?-->/g, "");  // template hints don't count
             const problems = [];
 
             // 1. Tickets close after the closing check, never automatically.
@@ -26,7 +26,7 @@ jobs:
               problems.push('Use "Part of #N"; tickets close by hand after the closing check.');
             }
 
-            // 2. Required sections, each with content.
+            // 2. Required sections, each with content (## Docs is the merge gate).
             const files = await github.paginate(github.rest.pulls.listFiles, {
               owner: context.repo.owner, repo: context.repo.repo, pull_number: pr.number,
             });
@@ -38,22 +38,12 @@ jobs:
               if (i < 0) return false;
               for (const l of lines.slice(i + 1)) {
                 if (/^\s*#{1,6}\s/.test(l)) break;
-                if (l.trim() && !/^\s*<!--.*-->\s*$/.test(l)) return true;
+                if (l.trim()) return true;
               }
               return false;
             };
             for (const name of required) {
               if (!hasSection(name)) problems.push(`Missing or empty section: ## ${name}`);
-            }
-
-            // 3. Every merge gate box ticked.
-            const gate = body.split(/^\s*##\s+Merge gate\s*$/im)[1];
-            if (gate === undefined) {
-              problems.push("Missing section: ## Merge gate");
-            } else {
-              const section = gate.split(/^\s*##\s/m)[0];
-              const unticked = section.match(/^\s*[-*]\s+\[ \].*$/gm) || [];
-              if (unticked.length) problems.push(`Unticked merge gate items:\n${unticked.join("\n")}`);
             }
 
             if (problems.length) core.setFailed(problems.join("\n"));

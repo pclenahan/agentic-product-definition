@@ -46,12 +46,12 @@ The product definition: what {{PRODUCT_NAME}} does and why, as it stands today. 
 
 ## Subpages
 
-*Feature and shared pages, copied from `_subpage-template.md`.*
+*Copied from `_subpage-template.md`, beside this file: `feature-<area>.md` for a feature, `shared-<topic>.md` for something several areas rely on.*
 
 | Subpage | Intent |
 |---|---|
-| [features/*area*.md](features/area.md) | *One line* |
-| [shared/*topic*.md](shared/topic.md) | *One line* |
+| [feature-*area*.md](feature-area.md) | *One line* |
+| [shared-*topic*.md](shared-topic.md) | *One line* |
 
 ## Glossary
 

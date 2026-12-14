@@ -31,11 +31,11 @@ From `kit/` into the target project's root, keeping paths:
 * `docs/decisions/README.md`, `docs/decisions/0000-template.md`
 * `docs/status.md`
 * `.claude/skills/ticket-hygiene/SKILL.md`
-* `.github/pull_request_template.md`
+* `.github/pull_request_template.md` (if the project already has one, keep it and add the kit's `## Assumptions`, `## Docs` and `## Follow-ups` sections; show the owner)
 * Hook: `.claude/hooks/ticket_hygiene.py` and `.claude/settings.json` (merge with existing settings)
 * Action: `.github/workflows/merge-gate.yml`
 
-Never overwrite an existing file without showing the owner the difference.
+Never overwrite an existing file without showing the owner the difference. If the team already has its own ticket format, keep it: the ticket-hygiene skill lists the parts it must carry.
 
 ## 3. Fill in the settings
 
@@ -63,4 +63,4 @@ New product: run `prompts/kickoff.md`, which writes the overview and any decisio
 
 ## 6. Updating a project that uses an earlier version
 
-Compare its files with `kit/` and list the differences as numbered recommendations (adopt, adapt or skip, with a reason). Change nothing until the owner agrees.
+Compare its files with `kit/` and list the differences as numbered recommendations (adopt, adapt or skip, with a reason). Change nothing until the owner agrees. Where the kit has renamed or moved something (for example, subpages moved from `features/` and `shared/` folders to `feature-<area>.md` and `shared-<topic>.md` beside the overview), propose moving the project's files and fixing every link to them, in one PR.

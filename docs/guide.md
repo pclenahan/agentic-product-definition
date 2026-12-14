@@ -34,7 +34,7 @@ Superpowers plus grill-me works well; [Using it with other tools](with-other-too
 
 | Type | Files | Job | Lifespan |
 |---|---|---|---|
-| **Product definition** | `docs/product/`: an overview, plus feature and shared pages as needed | What's true now: who it's for, what it does and why, and how it behaves | Living: updated in the same PR as any code change that affects it |
+| **Product definition** | `docs/product/`: an overview, plus feature and shared subpages as needed | What's true now: who it's for, what it does and why, and how it behaves | Living: updated in the same PR as any code change that affects it |
 | **Product decisions** | `docs/decisions/`: one file per decision | Significant product decisions and why they were made, including what was rejected | Permanent: only the status changes |
 | **Design specs and plans** | Your coding tool's own folder: one set per change, made as your tool makes them today | How a change was built, including its UI detail | Frozen once built, apart from an *As built* note |
 
@@ -46,7 +46,7 @@ Plus one single file, **`docs/status.md`**: one screen on what's running, in fli
 
 **The litmus test:** would a user, a tester, the product owner or a system that depends on it (a file format, an API) notice if this changed? If yes, it's a product decision someone should approve, and it belongs in the product definition. If only an engineer would notice, it's an implementation choice: leave it to the design spec and the code. Behaviour outlasts implementation, and an agent builds exactly what's written, including any implementation detail slipped in by accident. When a technical limit forces a product choice, the choice goes in the product definition, and a decision record keeps the limit and the alternative it ruled out, since that alternative will come up again once the limit goes away. To pass on a hint without constraining, mark it *suggested* (section 4).
 
-**The UI.** The product definition holds the UI intent and high-level flows ("shopping mode is calm and glanceable"; "add at home → appears on the shopper's phone → ticked in the shop"), never screens or controls. A style guide, as a shared page, holds the system (palette, type, tone). Each design spec holds its feature's detail; the code holds exact values. **Don't change what people see without saying so in the PR.**
+**The UI.** The product definition holds the UI intent and high-level flows ("shopping mode is calm and glanceable"; "add at home → appears on the shopper's phone → ticked in the shop"), never screens or controls. A style guide, as a shared subpage (`shared-style-guide.md`), holds the system (palette, type, tone). Each design spec holds its feature's detail; the code holds exact values. **Don't change what people see without saying so in the PR.**
 
 ## 3. Fit the process to the size of the change
 
@@ -66,7 +66,7 @@ The contract and the merge gate apply to every change. How much design and discu
 
 ## 4. Writing the product definition
 
-**Shape.** Start with [`overview.md`](../kit/docs/product/overview.md) alone; it's filled in place. Add a **subpage**, copied from [`_subpage-template.md`](../kit/docs/product/_subpage-template.md), only when an area needs more than the overview can hold: feature pages in `features/`, and pages several areas rely on (style guide, roles, data handling) in `shared/`. Aim for a page to fit in a screen or two. When one grows past that, split it into flat sibling pages linked from the overview.
+**Shape.** Start with [`overview.md`](../kit/docs/product/overview.md) alone; it's filled in place. Add a **subpage**, copied from [`_subpage-template.md`](../kit/docs/product/_subpage-template.md), only when an area needs more than the overview can hold: Subpages sit flat beside the overview, named for what they are: **`feature-<area>.md`** for a feature (`feature-shopping-mode.md`), **`shared-<topic>.md`** for something several areas rely on (`shared-style-guide.md`, `shared-roles.md`, `shared-data-handling.md`). The prefix shows the type wherever the file is named, groups the listing, and keeps links simple. Aim for a page to fit in a screen or two. When one grows past that, split it into sibling subpages linked from the overview.
 
 **Every page has:**
 
@@ -92,7 +92,7 @@ The contract and the merge gate apply to every change. How much design and discu
 2. **True today.** Main sections describe what's built. Unbuilt intent is marked **not built yet**; future needs go under *Known future needs*.
 3. **One vocabulary.** The glossary's words, used the same way in docs, UI copy, logs and alerts.
 4. **From the user's side,** and never a description of the code.
-5. **Link, don't copy.** Cite decisions by number; link shared pages.
+5. **Link, don't copy.** Cite decisions by number; link shared subpages.
 6. **Contracts count.** A file format, API or data shape other people depend on is product definition, even in detail.
 7. **Unnumbered headings,** so links to them stay stable.
 
@@ -131,22 +131,25 @@ Most choices during a build aren't conflicts. Sort each into one of three kinds:
 
 Unattended, the agent takes the option closest to what the owner said, lists it under `## Assumptions`, and keeps going.
 
+This is deliberate. Asking about every choice stalls the work; deciding sensibly and listing the choice keeps it moving, and the owner still sees every call at the PR. Ask only when a sensible call can't be made.
+
 ## 7. The merge gate and closing a ticket
 
-Every change passes the merge, so the check lives there. Changes land through a PR, never a local merge, even where a tool offers one. The [PR template](../kit/.github/pull_request_template.md) asks:
+Every change passes the merge, so the check lives there. Changes land through a PR, never a local merge, even where a tool offers one.
 
-* Product definition updated, **or** explicitly noted: no change needed
-* New product decision recorded, **or** none made
-* Product definition cites any new or superseded decision numbers
-* Linked ticket (if none, say why)
+**Content, not checkboxes.** A ticked box costs nothing, so the PR shows the check was done. Its `## Docs` section is the gate: one line each, with a reason for every "no".
 
-Code PRs also carry `## Assumptions`, `## Docs`, `## Follow-ups` and a **Visible changes** line.
+* **Product definition:** what changed or moved across from the design spec, linking the sections, or "No change needed because …"
+* **Decisions:** new or superseded record numbers, or "None needed because …"
+* **Design spec:** its As built note, or "No design spec because …"
+
+Code PRs also carry `## Assumptions` (each product choice, with the section that now says it) and `## Follow-ups`. Around them, the [PR template](../kit/.github/pull_request_template.md)'s default shape is a short account of the work: what changed for users and why, visible changes, tests with results, how to try it, and any calls for the owner to check. It links the design spec rather than repeating it. A team with its own PR format keeps it, adding the three sections.
 
 **Enforced, not a convention.** Rules in CLAUDE.md alone are what slip. Solo, the default is a local Claude Code [hook](../kit/.claude/hooks/ticket_hygiene.py) that blocks incomplete PRs and unchecked closes. For teams, a [GitHub Action](../kit/.github/workflows/merge-gate.yml) checks every PR, whoever opened it.
 
 **Who approves.** Solo, the owner merges every PR, which is where the assumptions get reviewed. An owner who doesn't use GitHub can approve each PR in chat instead, and Claude merges it. A team can tier it: agents approve routine updates; a human approves significant product decisions (new or reversed decisions, changes to goals and non-goals).
 
-**Tickets.** PRs say "Part of #N", never "Closes": a ticket usually spans several PRs. A ticket closes after the **closing check** (done-when items verified, PRs merged, product definition current, As built note written, follow-ups ticketed): the agent checks and recommends, the owner says yes, the agent closes. Optionally, "seen working by the owner" is a done-when item of its own. The [ticket-hygiene skill](../kit/.claude/skills/ticket-hygiene/SKILL.md) has the details.
+**Tickets.** A ticket is the product-level what and why, written before any design: a goal, a why (who asked, and when), what was agreed, and a *Done when* list that includes updating the product definition. Items are ticked with their evidence ("seen by the owner on the test device, 9 Dec, PR #12"), not bare ticks. PRs say "Part of #N", never "Closes": a ticket usually spans several PRs. A ticket closes after the **closing check** (done-when items verified, PRs merged, product definition current, As built note written, follow-ups ticketed): the agent checks and recommends, the owner says yes, the agent closes. Optionally, "seen working by the owner" is a done-when item of its own. The [ticket-hygiene skill](../kit/.claude/skills/ticket-hygiene/SKILL.md) has the details.
 
 ## 8. Starting, and adapting
 

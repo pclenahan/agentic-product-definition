@@ -28,14 +28,14 @@ Use whatever skills you like to discuss, design, plan and build a change. This f
 
 **A major feature** (several areas or releases): before any design, write its intent, goals, non-goals and any known future needs into the product definition, marked not built yet. Phases go in the epic, one ticket per phase.
 
-**One home for each thing:** the glossary is in the overview, decisions in `docs/decisions/`, the style guide in `docs/product/shared/` (or a single file the overview links to, such as a tool's `DESIGN.md`). If a skill wants its own glossary, decision log or style file, write to these instead.
+**One home for each thing:** the glossary is in the overview, decisions in `docs/decisions/`, the style guide in `docs/product/shared-style-guide.md` (or a single file the overview links to, such as a tool's `DESIGN.md`). If a skill wants its own glossary, decision log or style file, write to these instead.
 
 **Writing:** keep pages short; omit what has nothing specific to say; behaviour is fixed unless marked **Open** (the builder chooses, within stated limits) or **Suggested** (a starting point); use the glossary's words.
 
 ## How a change lands
 
-1. **Through a PR, never a local merge:** the PR template holds the merge gate.
-2. **Tickets:** a one-line goal, what was agreed with {{OWNER_NAME}}, a *Done when* list, links to product definition sections and decisions. PRs say "Part of #N", never "Closes". Tickets close by hand after the closing check (`.claude/skills/ticket-hygiene/SKILL.md`){{HOOK_NOTE}}.
+1. **Through a PR, never a local merge.** The PR says what was done and how it was checked, not just ticked boxes. Its `## Assumptions`, `## Docs` and `## Follow-ups` sections are the merge gate: `## Docs` gives a line each for the product definition, decisions and design spec, with a reason for every "no". Link the design spec; don't repeat it.
+2. **Tickets:** the product-level what and why, no design detail: a goal, a why, what was agreed with {{OWNER_NAME}}, and a *Done when* list that includes updating the product definition. Tick items with evidence. PRs say "Part of #N", never "Closes". Tickets close by hand after the closing check. Shapes for tickets and PRs: `.claude/skills/ticket-hygiene/SKILL.md`{{HOOK_NOTE}}.
 3. **Acceptance:** {{ACCEPTANCE_RULE}}
 4. {{MERGE_RULE}}
 

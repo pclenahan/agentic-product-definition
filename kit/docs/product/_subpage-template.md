@@ -1,8 +1,8 @@
 # {{Area}}
 
-Part of the [product definition](../overview.md). **Built** / **Partly built** (*what isn't*) / **Not built yet**.
+Part of the [product definition](overview.md). **Built** / **Partly built** (*what isn't*) / **Not built yet**.
 
-<!-- Copy to features/<area>.md, or shared/<topic>.md for something several areas rely on (style guide, roles, data handling). Aim for a screen or two; split into sibling pages if it grows. Delete optional sections with nothing specific to say. -->
+<!-- Copy beside overview.md as feature-<area>.md, or shared-<topic>.md for something several areas rely on (style guide, roles, data handling), and add it to the overview's Subpages table. Aim for a screen or two; split into sibling subpages if it grows. Delete optional sections with nothing specific to say. -->
 
 ## Intent
 
