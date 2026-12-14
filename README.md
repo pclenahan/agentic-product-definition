@@ -68,7 +68,7 @@ It's deliberately small: agents read it before every change and people review it
 >
 > Then run the kickoff.
 
-The skill asks a few settings (your toolset, enforcement, acceptance gate, who approves), copies the kit, and runs the kickoff, which writes the product's overview before any design. If you don't use GitHub, choose "I approve in chat, then Claude merges" when it asks who approves. For an existing project, the same prompt works without the first and third paragraphs.
+The skill asks a few settings (your toolset, enforcement, acceptance gate, who approves), copies the kit, and runs the kickoff, which writes the product's overview before any design. When it asks who approves, clicking merge on GitHub is recommended even if you don't otherwise use GitHub: it puts the PR in front of you. If you'd rather not use GitHub at all, choose "I approve in chat, then Claude merges". For an existing project, the same prompt works without the first and third paragraphs.
 
 **For an existing product,** start with [`prompts/catch-up.md`](prompts/catch-up.md).
 

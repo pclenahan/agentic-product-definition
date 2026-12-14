@@ -19,7 +19,7 @@ If the project folder isn't a git repository with a GitHub remote, offer to crea
 4. **Design specs folder:** where the coding tool saves design specs and plans. Default: `docs/superpowers/`; for gstack or another tool, ask where it saves them.
 5. **Enforcement:** local Claude Code hook (recommended solo), GitHub Action (recommended for teams), or both.
 6. **Acceptance gate:** must a ticket be "seen working by the owner" before it closes? If yes, where.
-7. **Approval:** owner merges every PR on GitHub (recommended solo); owner approves each PR in chat, then Claude merges it (recommended if the owner doesn't use GitHub); or tiered: agents approve routine updates, a human approves significant product decisions.
+7. **Approval** (the merge is the review, so whoever approves should read the PR): owner clicks merge on GitHub (recommended: the click puts the PR in front of them); owner approves each PR in chat, then Claude merges it (for owners who'd rather not use GitHub at all); or tiered, for teams: agents merge routine PRs once the gate passes, a human merges any PR with a significant product decision.
 8. **Working preferences** (optional): anything the owner wants every agent to do, e.g. "number options so I can reply by number".
 
 ## 2. Copy the kit
@@ -47,7 +47,7 @@ Never overwrite an existing file without showing the owner the difference. If th
 | `{{OWNER_PREFERENCES}}` | Setting 8, one per line; if none, delete the *Working with* section |
 | `{{HOOK_NOTE}}` | " (enforced by a hook)" if the hook was chosen; otherwise empty |
 | `{{ACCEPTANCE_RULE}}` | On: "A ticket that changes anything users see needs a Done-when item 'seen working by {{OWNER_NAME}} {{where}}'. Releasing is separate from closing." Off: "No acceptance gate; tickets close after the closing check." |
-| `{{MERGE_RULE}}` | Setting 7. Owner merges: "{{OWNER_NAME}} merges every PR; Claude never merges." Approve in chat: "{{OWNER_NAME}} approves every PR in chat; Claude then merges it, and never merges without that approval." Tiered: "{{OWNER_NAME}} merges every PR that makes a significant product decision; agents may approve routine updates." |
+| `{{MERGE_RULE}}` | Setting 7. Owner merges: "{{OWNER_NAME}} merges every PR; Claude never merges." Approve in chat: "{{OWNER_NAME}} approves every PR in chat. Claude first shows the PR's Assumptions, Docs and calls to check, asks for approval of that PR by number, records the approval as a PR comment, then merges; never without that approval." Tiered: "{{OWNER_NAME}} merges every PR that makes a significant product decision; agents may merge routine PRs once the merge gate passes." |
 
 **Toolset:** follow its recipe in `docs/with-other-tools.md`. Check whether each recommended skill is already available (installed, or synced from the person's claude.ai account) and do nothing if so; otherwise offer the recipe's install commands and let the person choose the scope (never project scope unless they ask). If the project already has `openspec/`, `.kiro/` or `.specify/`, say so and propose that page's reduced setup instead of the full kit.
 

@@ -38,7 +38,7 @@ Tick each *Done when* item with its evidence, not a bare tick: "Seen by the owne
 
 ## 2. PR descriptions
 
-First line: "Part of #N" (never Closes/Fixes/Resolves). A PR that only writes the design says "Spec for #N"; groundwork says "Prepares #N"; a status-only update says "Records #N".
+One PR per unit of work: a feature or a phase of one, a bug fix, a docs update. First line: "Part of #N" (never Closes/Fixes/Resolves). A PR that only writes the design says "Spec for #N"; groundwork says "Prepares #N"; a status-only update says "Records #N". A PR built on another unmerged one says so on its second line ("Stacked on #12: merge after it"); after each merge, point the next PR in the stack at the main branch. After a long unattended run, report the stack in merge order.
 
 Then the usual content, as a short account of the work rather than a checklist (the PR template's default shape):
 

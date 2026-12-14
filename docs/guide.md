@@ -129,7 +129,7 @@ Most choices during a build aren't conflicts. Sort each into one of three kinds:
 2. **Question for the owner:** only when the options depend on what the owner wants, or would go against a decision. Never work around a decision: recommend following or superseding it.
 3. **Technical choice** (invisible to users): decide, and note it in the As built note or the code.
 
-Unattended, the agent takes the option closest to what the owner said, lists it under `## Assumptions`, and keeps going.
+Unattended, the agent takes the option closest to what the owner said, lists it under `## Assumptions`, and keeps going. A long unattended run ends with one PR per unit of work (a feature or a phase of one, a bug fix, a docs update), stacked in the order they build on each other, and a short report listing them in merge order with the calls to check. The owner reviews and merges them one after another.
 
 This is deliberate. Asking about every choice stalls the work; deciding sensibly and listing the choice keeps it moving, and the owner still sees every call at the PR. Ask only when a sensible call can't be made.
 
@@ -147,7 +147,11 @@ Code PRs also carry `## Assumptions` (each product choice, with the section that
 
 **Enforced, not a convention.** Rules in CLAUDE.md alone are what slip. Solo, the default is a local Claude Code [hook](../kit/.claude/hooks/ticket_hygiene.py) that blocks incomplete PRs and unchecked closes. For teams, a [GitHub Action](../kit/.github/workflows/merge-gate.yml) checks every PR, whoever opened it.
 
-**Who approves.** Solo, the owner merges every PR, which is where the assumptions get reviewed. An owner who doesn't use GitHub can approve each PR in chat instead, and Claude merges it. A team can tier it: agents approve routine updates; a human approves significant product decisions (new or reversed decisions, changes to goals and non-goals).
+**Who approves: the merge is the review.** Whoever approves should read the PR, or approval becomes a rubber stamp. Three options:
+
+1. **The owner clicks merge** (recommended). The click puts the PR in front of them, so they read it, assumptions included.
+2. **The owner approves in chat, then Claude merges,** for owners who'd rather not use GitHub at all. Claude first shows the PR's `## Assumptions`, `## Docs` and calls to check in the chat; the approval names the PR ("approve #12"); and Claude records it as a comment on the PR.
+3. **Tiered, for teams:** agents may merge routine PRs once the gate passes; a human merges any PR with a significant product decision (new or reversed decisions, changes to goals and non-goals).
 
 **Tickets.** A ticket is the product-level what and why, written before any design: a goal, a why (who asked, and when), what was agreed, and a *Done when* list that includes updating the product definition. Items are ticked with their evidence ("seen by the owner on the test device, 9 Dec, PR #12"), not bare ticks. PRs say "Part of #N", never "Closes": a ticket usually spans several PRs. A ticket closes after the **closing check** (done-when items verified, PRs merged, product definition current, As built note written, follow-ups ticketed): the agent checks and recommends, the owner says yes, the agent closes. Optionally, "seen working by the owner" is a done-when item of its own. The [ticket-hygiene skill](../kit/.claude/skills/ticket-hygiene/SKILL.md) has the details.
 
