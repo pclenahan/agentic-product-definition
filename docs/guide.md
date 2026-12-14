@@ -129,7 +129,7 @@ Most choices during a build aren't conflicts. Sort each into one of three kinds:
 2. **Question for the owner:** only when the options depend on what the owner wants, or would go against a decision. Never work around a decision: recommend following or superseding it.
 3. **Technical choice** (invisible to users): decide, and note it in the As built note or the code.
 
-Unattended, the agent takes the option closest to what the owner said, lists it under `## Assumptions`, and keeps going. A long unattended run ends with one PR per unit of work (a feature or a phase of one, a bug fix, a docs update), stacked in the order they build on each other, and a short report listing them in merge order with the calls to check. The owner reviews and merges them one after another.
+Unattended, the agent takes the option closest to what the owner said, lists it under `## Assumptions`, and keeps going. A long unattended run ends with one PR per unit of work (a feature or a phase of one, a bug fix), each carrying its own product definition and doc updates, stacked in the order they build on each other, and a short report listing them in merge order with the calls to check. The owner reviews and merges them one after another.
 
 This is deliberate. Asking about every choice stalls the work; deciding sensibly and listing the choice keeps it moving, and the owner still sees every call at the PR. Ask only when a sensible call can't be made.
 
