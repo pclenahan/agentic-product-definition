@@ -76,7 +76,7 @@ You check and recommend, the owner says yes, you close. Releasing is separate fr
    - [ ] **Follow-ups ticketed**, or "None"
    ```
 
-4. Ask the owner, one numbered line per ticket. On yes: `gh issue close N`.
+4. Ask the owner, one numbered line per ticket. On yes: `gh issue close N`, then move its card to the top of the board's Done column.
 
 ## 4. End of session
 
